@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ddlimhnd1vsav"]
 
-[ext_resource type="PackedScene" uid="uid://bv70dg3ohpa00" path="res://Models/EnemyKnight/enemy_knight.gltf" id="1_lejwk"]
-[ext_resource type="Script" uid="uid://bj008ddl2tmlt" path="res://Scripts/EnemyStateMachine/enemy_state_machine.gd" id="2_wsjdf"]
-[ext_resource type="Script" uid="uid://b0yuch3vvqvbq" path="res://Scripts/EnemyStateMachine/idle_state.gd" id="3_61ra6"]
-[ext_resource type="Script" uid="uid://i7c65hihux15" path="res://Scripts/EnemyStateMachine/chasing_state.gd" id="4_varo7"]
-[ext_resource type="Script" uid="uid://ck15vh6lppwki" path="res://Scripts/EnemyStateMachine/attacking_state.gd" id="5_qq2mn"]
-[ext_resource type="Script" uid="uid://c06oot2q53gsj" path="res://Scripts/EnemyStateMachine/dead_state.gd" id="6_eb1p7"]
-[ext_resource type="Script" uid="uid://bj8wldhr7iar0" path="res://Scripts/EnemyStateMachine/looted_state.gd" id="7_ppxs7"]
+[ext_resource type="PackedScene" uid="uid://bv70dg3ohpa00" path="res://Assets/EnemyKnight/enemy_knight.gltf" id="1_lejwk"]
+[ext_resource type="Script" uid="uid://bj008ddl2tmlt" path="res://Scripts/EnemyStates/enemy_state_machine.gd" id="2_wsjdf"]
+[ext_resource type="Script" uid="uid://b0yuch3vvqvbq" path="res://Scripts/EnemyStates/idle_state.gd" id="3_61ra6"]
+[ext_resource type="Script" uid="uid://i7c65hihux15" path="res://Scripts/EnemyStates/chasing_state.gd" id="4_varo7"]
+[ext_resource type="Script" uid="uid://ck15vh6lppwki" path="res://Scripts/EnemyStates/attacking_state.gd" id="5_qq2mn"]
+[ext_resource type="Script" uid="uid://c06oot2q53gsj" path="res://Scripts/EnemyStates/dead_state.gd" id="6_eb1p7"]
+[ext_resource type="Script" uid="uid://bj8wldhr7iar0" path="res://Scripts/EnemyStates/looted_state.gd" id="7_ppxs7"]
 
 [node name="EnemyKnight" unique_id=521377555 instance=ExtResource("1_lejwk")]
 
