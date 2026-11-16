@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7d6iqbcuk8b2"
-path.s3tc="res://.godot/imported/squire_0.png-b19514e017e075e9eababa7003df570e.s3tc.ctex"
+uid="uid://djn0s11m8bphs"
+path.s3tc="res://.godot/imported/Erika Archer(3)_3.png-43fd4b2d9a955c648666406696fa8ffc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a2e7ca28ffa566b1572090f5d694a016"
+"md5": "82b6d285561a6ac2ec1c4c376e8a8e6e"
 }
 
 [deps]
 
-source_file="res://Models/Squire/squire_0.png"
-dest_files=["res://.godot/imported/squire_0.png-b19514e017e075e9eababa7003df570e.s3tc.ctex"]
+source_file="res://Models/Squire/Erika Archer(3)_3.png"
+dest_files=["res://.godot/imported/Erika Archer(3)_3.png-43fd4b2d9a955c648666406696fa8ffc.s3tc.ctex"]
 
 [params]
 
@@ -25,12 +25,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=1
+roughness/src_normal="res://Models/Erika Archer(3)_3.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
