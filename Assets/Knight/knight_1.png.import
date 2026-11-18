@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfjvufle6urua"
-path.s3tc="res://.godot/imported/cac-1794854194747_1.png-159e1c77b06bf09a26cfcf0c93773e3c.s3tc.ctex"
+uid="uid://bm7tcju4h5hpc"
+path.s3tc="res://.godot/imported/knight_1.png-dd6bd902f17d4288f5b3624ff2532a05.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "bdaddc6325a1f196b336e2fd5b0daeb2"
+"md5": "1d5ae4f1fbd4851afd8b842a732918e6"
 }
 
 [deps]
 
-source_file="res://Assets/Squire/cac-1794854194747_1.png"
-dest_files=["res://.godot/imported/cac-1794854194747_1.png-159e1c77b06bf09a26cfcf0c93773e3c.s3tc.ctex"]
+source_file="res://Assets/Knight/knight_1.png"
+dest_files=["res://.godot/imported/knight_1.png-dd6bd902f17d4288f5b3624ff2532a05.s3tc.ctex"]
 
 [params]
 
@@ -30,7 +30,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://cac-1794854194747_1.png"
+roughness/src_normal="res://Assets/Knight/knight_1.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

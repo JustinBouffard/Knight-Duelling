@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhbsm2c5fsciu"
-path.s3tc="res://.godot/imported/cac-1794854194747_0.png-7452a3cfa380470cc32c37409b09d3f9.s3tc.ctex"
+uid="uid://dbc1yyrn7hpof"
+path.s3tc="res://.godot/imported/squire_0.png-b47f3b42a371f1339694e1508f92b193.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "6a03611cff661f8e945012513ae189ed"
+"md5": "550c3126ebdfcd1c003134f78dff4383"
 }
 
 [deps]
 
-source_file="res://Assets/Squire/cac-1794854194747_0.png"
-dest_files=["res://.godot/imported/cac-1794854194747_0.png-7452a3cfa380470cc32c37409b09d3f9.s3tc.ctex"]
+source_file="res://Assets/Squire/squire_0.png"
+dest_files=["res://.godot/imported/squire_0.png-b47f3b42a371f1339694e1508f92b193.s3tc.ctex"]
 
 [params]
 

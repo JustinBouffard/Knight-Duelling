@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://gu611exve5fe"
-path="res://.godot/imported/cac-1794854194747.gltf-590afb5037935cd9ab7012fcd6cb5ef8.scn"
+uid="uid://bi7ni8xk5q27m"
+path="res://.godot/imported/squire.gltf-b33fc343f687a8cdb80c5bcbbc298d16.scn"
 
 [deps]
 
-source_file="res://Assets/Squire/cac-1794854194747.gltf"
-dest_files=["res://.godot/imported/cac-1794854194747.gltf-590afb5037935cd9ab7012fcd6cb5ef8.scn"]
+source_file="res://Assets/Squire/squire.gltf"
+dest_files=["res://.godot/imported/squire.gltf-b33fc343f687a8cdb80c5bcbbc298d16.scn"]
 
 [params]
 
