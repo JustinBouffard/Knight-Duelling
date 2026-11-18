@@ -7,5 +7,6 @@ func enter(_msg := {}) -> void:
 func exit() -> void:
 	pass
 
-func handle_input(_event: InputEvent):
-	pass
+func update(_delta: float) -> void:
+	if state_machine.health <= 0:
+		state_machine.transition_to("Dead")

@@ -8,3 +8,4 @@ var isAttacking = false
 
 var health: float = 100.0
 @export var animation_tree: AnimationTree
+@export var character_body: CharacterBody3D

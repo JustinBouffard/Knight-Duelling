@@ -2,7 +2,7 @@ class_name Dead
 extends State
 
 func enter(_msg := {}) -> void:
-	pass
+	state_machine.isDead = true
 	
 func exit() -> void:
 	pass

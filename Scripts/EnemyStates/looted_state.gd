@@ -5,7 +5,7 @@ func enter(_msg := {}) -> void:
 	pass
 	
 func exit() -> void:
-	pass
+	state_machine.character_body.queue_free()
 
 func handle_input(_event: InputEvent):
 	pass
