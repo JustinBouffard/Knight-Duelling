@@ -26,17 +26,33 @@ func actor_setup():
 
 
 func _physics_process(delta):
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-		
 	if navigation_agent.is_navigation_finished():
+		velocity.x = 0
+		velocity.z = 0
 		return
 
-	var current_agent_position: Vector3 = global_position
-	var next_path_position: Vector3 = navigation_agent.get_next_path_position()
+	var next_path_position = navigation_agent.get_next_path_position()
 
-	velocity = current_agent_position.direction_to(next_path_position) * movement_speed
+	var direction = next_path_position - global_position
+
+	# Ignore the navigation mesh's Y position.
+	direction.y = 0
+
+	# Don't normalize a zero-length direction.
+	if direction.length_squared() < 0.001:
+		velocity.x = 0
+		velocity.z = 0
+	else:
+		direction = direction.normalized()
+		velocity.x = direction.x * movement_speed
+		velocity.z = direction.z * movement_speed
+
+	# Gravity
+	if not is_on_floor():
+		velocity.y += get_gravity().y * delta
+	else:
+		velocity.y = 0
+
 	move_and_slide()
 
 func set_movement_target(movement_target: Vector3):
