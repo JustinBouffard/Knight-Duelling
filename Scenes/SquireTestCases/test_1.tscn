@@ -224,5 +224,5 @@ shape = SubResource("CylinderShape3D_hhr6v")
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -3.3114452, 0.00052699493, 3.0360022)
 
 [node name="Squire" parent="." unique_id=596783684 node_paths=PackedStringArray("knight") instance=ExtResource("2_w0uiv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6619735, 0.13946253, 3.6156502)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1454296, 0.13946253, 5.899876)
 knight = NodePath("../Knight")

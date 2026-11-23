@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://yy2papyecdia"]
 
 [ext_resource type="PackedScene" uid="uid://bwousrull45kd" path="res://Scenes/knight.tscn" id="1_3wxyw"]
+[ext_resource type="PackedScene" uid="uid://db73nay5n7llh" path="res://Scenes/squire.tscn" id="2_nm2t6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wr6dr"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -220,4 +221,8 @@ mesh = SubResource("CylinderMesh_yh4yq")
 shape = SubResource("CylinderShape3D_hhr6v")
 
 [node name="Knight" parent="." unique_id=1478070361 instance=ExtResource("1_3wxyw")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -3.3114452, 0.00052699493, 3.0360022)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 20.04896, 0.0005279486, -19.35654)
+
+[node name="Squire" parent="." unique_id=596783684 node_paths=PackedStringArray("knight") instance=ExtResource("2_nm2t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.36444, 0.4149678, 22.524008)
+knight = NodePath("../Knight")
