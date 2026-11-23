@@ -11,7 +11,7 @@ func update(_delta: float) -> void:
 	var character_body: CharacterBody3D = state_machine.character_body
 	if state_machine.health <= 0:
 		state_machine.transition_to("Dead")
-	elif (character_body.velocity.length() <= 10):
+	elif (character_body.velocity.length() <= 1):
 		state_machine.transition_to("Idle")
 	elif false:
 		state_machine.transition_to("Attacking")
