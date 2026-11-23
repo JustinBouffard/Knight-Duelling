@@ -1,0 +1,110 @@
+extends CharacterBody3D
+
+@export var camera: Camera3D
+@export var player_model: Node3D
+@export var slash_hitbox: Area3D
+@export var SPEED := 5.0
+@export var RUN_SPEED := 15.0
+@export var rotation_speed := 10.0
+@export var slash_damage := 10
+@export var slash_duration := 0.3
+@export var slash_cooldown := 0.5
+
+const MIN_FOV := 25.0
+const MAX_FOV := 150.0
+
+@onready var animation_tree: AnimationTree = $AnimationTree
+
+var input_enabled := true
+var can_slash := true
+var is_slashing := false
+var hit_bodies: Array[Node3D] = []
+
+func _ready() -> void:
+	slash_hitbox.monitoring = false
+	slash_hitbox.body_entered.connect(_on_slash_hit)
+
+func _physics_process(delta: float) -> void:
+	if not input_enabled:
+		return
+
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("attack") and can_slash and is_on_floor():
+		slash()
+
+	var is_running := Input.is_action_pressed("run") and not is_slashing
+	if is_slashing:
+		velocity.x = 0
+		velocity.z = 0
+	else:
+		var current_speed := RUN_SPEED if is_running else SPEED
+		var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		var camera_forward := -camera.global_transform.basis.z
+		var camera_right := camera.global_transform.basis.x
+		camera_forward.y = 0
+		camera_right.y = 0
+
+		var direction := (
+			camera_right.normalized() * input_dir.x
+			+ camera_forward.normalized() * -input_dir.y
+		).normalized()
+
+		if direction:
+			velocity.x = direction.x * current_speed
+			velocity.z = direction.z * current_speed
+			player_model.rotation.y = lerp_angle(
+				player_model.rotation.y,
+				atan2(direction.x, direction.z),
+				rotation_speed * delta
+			)
+		else:
+			velocity.x = move_toward(velocity.x, 0, current_speed)
+			velocity.z = move_toward(velocity.z, 0, current_speed)
+
+	move_and_slide()
+	
+	animate(is_running)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		match event.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				camera.fov = clamp(camera.fov + 1, MIN_FOV, MAX_FOV)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				camera.fov = clamp(camera.fov - 1, MIN_FOV, MAX_FOV)
+
+func slash() -> void:
+	can_slash = false
+	is_slashing = true
+	hit_bodies.clear()
+	slash_hitbox.set_deferred("monitoring", true)
+
+	await get_tree().create_timer(slash_duration).timeout
+	slash_hitbox.set_deferred("monitoring", false)
+	is_slashing = false
+
+	await get_tree().create_timer(slash_cooldown).timeout
+	can_slash = true
+
+func _on_slash_hit(body: Node3D) -> void:
+	if body == self or body in hit_bodies:
+		return
+	hit_bodies.append(body)
+	if body.has_method("take_damage"):
+		body.take_damage(slash_damage)
+
+func animate(is_running: bool) -> void:
+	var on_floor := is_on_floor()
+	var moving := Vector2(velocity.x, velocity.z).length() >= 0.05
+
+	var can_move := on_floor and moving and not is_slashing
+
+	animation_tree["parameters/conditions/is_idle"] = on_floor and not moving and not is_slashing
+	animation_tree["parameters/conditions/is_running"] = can_move and is_running
+	animation_tree["parameters/conditions/is_walking"] = can_move and not is_running
+	animation_tree["parameters/conditions/is_slashing"] = is_slashing	
+
+func set_input_enabled(value: bool) -> void:
+	input_enabled = value
