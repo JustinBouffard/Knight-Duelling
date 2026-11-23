@@ -9,6 +9,7 @@ var isAttacking = false
 var health: float = 100.0
 
 @export var loot_value: int = 10
+@export var is_dead: bool
 
 var loot_available := false
 var loot_collected := false
@@ -19,7 +20,8 @@ var loot_collected := false
 
 func _ready() -> void:
 	super._ready()
-
+	if is_dead:
+		health = 0;
 
 func _process(delta: float) -> void:
 	super._process(delta)

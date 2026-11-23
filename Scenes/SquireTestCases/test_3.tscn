@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cn7bdfyd86756"]
 
 [ext_resource type="PackedScene" uid="uid://bwousrull45kd" path="res://Scenes/knight.tscn" id="1_uocbe"]
+[ext_resource type="PackedScene" uid="uid://db73nay5n7llh" path="res://Scenes/squire.tscn" id="2_opw2n"]
+[ext_resource type="PackedScene" uid="uid://ddlimhnd1vsav" path="res://Scenes/enemy_knight.tscn" id="3_urojr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wr6dr"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -221,3 +223,11 @@ shape = SubResource("CylinderShape3D_hhr6v")
 
 [node name="Knight" parent="." unique_id=1478070361 instance=ExtResource("1_uocbe")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -3.3114452, 0.00052699493, 3.0360022)
+
+[node name="Squire" parent="." unique_id=596783684 node_paths=PackedStringArray("knight") instance=ExtResource("2_opw2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9707155, 0.41496924, 4.552698)
+knight = NodePath("../Knight")
+LOOT_COLLECT_DURATION = 5.0
+
+[node name="EnemyKnight" parent="." unique_id=833957559 instance=ExtResource("3_urojr")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 19.254871, 1.2786138, -20.543274)

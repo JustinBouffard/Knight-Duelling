@@ -25,7 +25,7 @@ func actor_setup():
 	await get_tree().physics_frame
 
 	# Now that the navigation map is no longer empty, set the movement target.
-	set_movement_target(movement_target.global_position)
+	#set_movement_target(movement_target.global_position)
 
 
 func _physics_process(delta):

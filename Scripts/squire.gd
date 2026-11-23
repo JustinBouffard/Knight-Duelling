@@ -7,7 +7,6 @@ extends CharacterBody3D
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var animation_tree: AnimationTree = $AnimationTree
 
-
 @export var WALK_SPEED := 3.0
 @export var RUN_SPEED := 6.0
 
@@ -17,6 +16,9 @@ extends CharacterBody3D
 @export var RUN_THRESHOLD := 7.0
 
 @export var PICKUP_DISTANCE := 1.5
+
+# Maximum distance at which the squire detects loot
+@export var LOOT_DETECTION_RADIUS := 15.0
 
 @export var ROTATION_SPEED := 8.0
 
@@ -40,10 +42,6 @@ var collect_timer := 0.0
 var navigation_timer := 0.0
 
 
-# ==================================================
-# INITIALIZATION
-# ==================================================
-
 func _ready() -> void:
 
 	navigation_agent.path_desired_distance = 0.5
@@ -54,10 +52,6 @@ func _ready() -> void:
 	# Wait for navigation initialization.
 	await get_tree().physics_frame
 
-
-# ==================================================
-# PHYSICS PROCESS
-# ==================================================
 
 func _physics_process(delta: float) -> void:
 
@@ -96,13 +90,9 @@ func apply_gravity(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 
-# ==================================================
-# FOLLOWING THE KNIGHT
-# ==================================================
-
 func process_following(delta: float) -> bool:
 
-	# Check for available loot.
+	# Check for available loot within detection radius.
 	var closest_loot := find_closest_loot()
 
 	if closest_loot != null:
@@ -134,10 +124,6 @@ func process_following(delta: float) -> bool:
 	return should_run
 
 
-# ==================================================
-# RUNNING TO LOOT
-# ==================================================
-
 func process_running_to_loot(delta: float) -> bool:
 
 	if not is_instance_valid(current_loot):
@@ -164,10 +150,6 @@ func process_running_to_loot(delta: float) -> bool:
 	return true
 
 
-# ==================================================
-# COLLECTING LOOT
-# ==================================================
-
 func process_collecting(delta: float) -> void:
 
 	stop_horizontal_movement()
@@ -193,7 +175,8 @@ func process_collecting(delta: float) -> void:
 
 	current_loot = null
 
-	# Check whether there are other enemies to loot.
+	# Check whether there are other enemies to loot
+	# within detection radius.
 	var next_loot := find_closest_loot()
 
 	if next_loot != null:
@@ -208,13 +191,9 @@ func process_collecting(delta: float) -> void:
 	navigation_timer = 0.0
 
 
-# ==================================================
-# RETURNING TO THE KNIGHT
-# ==================================================
-
 func process_returning(delta: float) -> bool:
 
-	# Check for newly defeated enemies.
+	# Check for newly defeated enemies within detection radius.
 	var next_loot := find_closest_loot()
 
 	if next_loot != null:
@@ -244,10 +223,6 @@ func process_returning(delta: float) -> bool:
 	return true
 
 
-# ==================================================
-# NAVIGATION
-# ==================================================
-
 func navigate_to(
 	target: Vector3,
 	speed: float,
@@ -263,12 +238,12 @@ func navigate_to(
 		navigation_timer = NAV_UPDATE_INTERVAL
 
 	# Get the next position along the navigation path.
+	var next_position := navigation_agent.get_next_path_position()
+
 	if navigation_agent.is_navigation_finished():
 
 		stop_horizontal_movement()
 		return
-
-	var next_position := navigation_agent.get_next_path_position()
 
 	var direction := next_position - global_position
 
@@ -307,10 +282,6 @@ func stop_horizontal_movement() -> void:
 	)
 
 
-# ==================================================
-# FOLLOW POSITION
-# ==================================================
-
 func get_follow_position() -> Vector3:
 
 	var forward := Vector3(
@@ -335,14 +306,12 @@ func get_follow_position() -> Vector3:
 	return knight.global_position - forward * FOLLOW_DISTANCE
 
 
-# ==================================================
-# LOOT DETECTION
-# ==================================================
-
 func find_closest_loot() -> Node3D:
 
 	var closest: Node3D = null
-	var closest_distance := INF
+
+	# Only loot within this radius can be detected.
+	var closest_distance := LOOT_DETECTION_RADIUS
 
 	var loot_objects := get_tree().get_nodes_in_group("loot")
 
@@ -361,21 +330,16 @@ func find_closest_loot() -> Node3D:
 			loot.global_position
 		)
 
-		# Select the closest available enemy.
+		# Select the closest enemy within detection radius.
 		if distance < closest_distance:
-
+			print("going to loot")
 			closest_distance = distance
 			closest = loot
 
 	return closest
 
 
-# ==================================================
-# ANIMATIONS
-# ==================================================
-
 func update_animations(is_running: bool) -> void:
-
 	var moving := Vector2(
 		velocity.x,
 		velocity.z
@@ -388,9 +352,6 @@ func update_animations(is_running: bool) -> void:
 	var is_actually_running := moving and is_running and not is_looting
 
 	animation_tree["parameters/conditions/is_idle"] = is_idle
-
 	animation_tree["parameters/conditions/is_walking"] = is_walking
-
 	animation_tree["parameters/conditions/is_running"] = is_actually_running
-
 	animation_tree["parameters/conditions/is_looting"] = is_looting
