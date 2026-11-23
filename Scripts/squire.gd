@@ -14,6 +14,10 @@ extends CharacterBody3D
 
 # Distance at which the squire starts running
 @export var RUN_THRESHOLD := 7.0
+@export var RUN_ENTER_THRESHOLD := 8.0
+@export var RUN_EXIT_THRESHOLD := 6.0
+@export var RUN_CONFIRM_TIME := 0.18
+@export var WALK_CONFIRM_TIME := 0.28
 
 @export var PICKUP_DISTANCE := 1.5
 
@@ -40,6 +44,8 @@ var current_loot: Node3D = null
 
 var collect_timer := 0.0
 var navigation_timer := 0.0
+var is_following_running := false
+var run_state_timer := 0.0
 
 
 func _ready() -> void:
@@ -109,9 +115,26 @@ func process_following(delta: float) -> bool:
 		knight.global_position
 	)
 
-	var should_run := distance_to_knight >= RUN_THRESHOLD
+	# Use separate enter/exit distances and confirmation time.  This prevents
+	# the walk/run decision from flipping while the squire is near a threshold.
+	var desired_running := is_following_running
+	if is_following_running:
+		if distance_to_knight <= RUN_EXIT_THRESHOLD:
+			desired_running = false
+	else:
+		if distance_to_knight >= RUN_ENTER_THRESHOLD:
+			desired_running = true
 
-	var speed := RUN_SPEED if should_run else WALK_SPEED
+	var confirmation_time := WALK_CONFIRM_TIME if is_following_running else RUN_CONFIRM_TIME
+	if desired_running != is_following_running:
+		run_state_timer += delta
+		if run_state_timer >= confirmation_time:
+			is_following_running = desired_running
+			run_state_timer = 0.0
+	else:
+		run_state_timer = 0.0
+
+	var speed := RUN_SPEED if is_following_running else WALK_SPEED
 
 	# Stop when the desired following position is reached.
 	if global_position.distance_to(target_position) <= 1.0:
@@ -121,7 +144,7 @@ func process_following(delta: float) -> bool:
 
 	navigate_to(target_position, speed, delta)
 
-	return should_run
+	return is_following_running
 
 
 func process_running_to_loot(delta: float) -> bool:

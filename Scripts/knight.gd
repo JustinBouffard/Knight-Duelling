@@ -9,6 +9,8 @@ extends CharacterBody3D
 @export var slash_damage := 10
 @export var slash_duration := 0.3
 @export var slash_cooldown := 0.5
+@export var movement_deadzone := 0.15
+@export var facing_deadzone := 2.0
 
 const MIN_FOV := 25.0
 const MAX_FOV := 150.0
@@ -42,24 +44,42 @@ func _physics_process(delta: float) -> void:
 	else:
 		var current_speed := RUN_SPEED if is_running else SPEED
 		var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		var camera_forward := -camera.global_transform.basis.z
-		var camera_right := camera.global_transform.basis.x
-		camera_forward.y = 0
-		camera_right.y = 0
+		var direction := Vector3.ZERO
 
-		var direction := (
-			camera_right.normalized() * input_dir.x
-			+ camera_forward.normalized() * -input_dir.y
-		).normalized()
+		if input_dir.length() > movement_deadzone:
+			var camera_forward := -camera.global_transform.basis.z
+			var camera_right := camera.global_transform.basis.x
+			camera_forward.y = 0
+			camera_right.y = 0
+
+			if camera_forward.length_squared() > 0.0001:
+				camera_forward = camera_forward.normalized()
+			if camera_right.length_squared() > 0.0001:
+				camera_right = camera_right.normalized()
+
+			direction = (
+				camera_right * input_dir.x
+				+ camera_forward * -input_dir.y
+			)
+			if direction.length_squared() > 0.0001:
+				direction = direction.normalized()
+			else:
+				direction = Vector3.ZERO
 
 		if direction:
 			velocity.x = direction.x * current_speed
 			velocity.z = direction.z * current_speed
-			player_model.rotation.y = lerp_angle(
+			var target_facing := atan2(direction.x, direction.z)
+			var facing_difference := angle_difference(
 				player_model.rotation.y,
-				atan2(direction.x, direction.z),
-				rotation_speed * delta
+				target_facing
 			)
+			if abs(facing_difference) > deg_to_rad(facing_deadzone):
+				player_model.rotation.y = lerp_angle(
+					player_model.rotation.y,
+					target_facing,
+					1.0 - exp(-rotation_speed * delta)
+				)
 		else:
 			velocity.x = move_toward(velocity.x, 0, current_speed)
 			velocity.z = move_toward(velocity.z, 0, current_speed)
