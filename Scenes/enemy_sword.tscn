@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b825aa315n7ad"]
 
 [ext_resource type="Texture2D" uid="uid://ccfw8i7bkdpve" path="res://Assets/EnemySword/textures/Material_baseColor.png" id="1_6in2o"]
+[ext_resource type="Script" uid="uid://t0u1mtseevsu" path="res://Scripts/enemy_sword.gd" id="1_7qswu"]
 [ext_resource type="Texture2D" uid="uid://cnk8lypgs1jjm" path="res://Assets/EnemySword/textures/Material_metallicRoughness.png" id="2_7qswu"]
 [ext_resource type="Texture2D" uid="uid://dixor11y7kts3" path="res://Assets/EnemySword/textures/Material_normal.png" id="3_2rrw6"]
 
@@ -56,6 +57,7 @@ size = Vector3(0.27104726, 2.0102465, 0.09833423)
 
 [node name="Sword" type="Node3D" unique_id=874220758]
 transform = Transform3D(-0.7889774, 32.55123, 145.92136, -26.339432, -143.67133, 31.906881, 147.16965, -25.538857, 6.4927397, 0, 0, 0)
+script = ExtResource("1_7qswu")
 
 [node name="Sketchfab_model" type="Node3D" parent="." unique_id=1038144677]
 transform = Transform3D(0.47394383, 0, 0, 0, 0.47394365, 0, 0, 0, 0.47394365, 0, 0, 0.44770688)
@@ -77,3 +79,5 @@ mesh = SubResource("ArrayMesh_l71cg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/b28ee4a0efaa4588bea05913583a15a6_fbx/RootNode/lp/lp_Material_0/StaticBody3D" unique_id=102673680]
 transform = Transform3D(0.99999714, -6.3795596e-08, 1.4901161e-08, 8.777715e-08, 0.99999976, -3.46452e-07, -5.811453e-07, 1.09896064e-07, 0.9999862, 0.0072866753, -0.27232832, -1.5087426e-07)
 shape = SubResource("BoxShape3D_6in2o")
+
+[connection signal="body_entered" from="Sketchfab_model/b28ee4a0efaa4588bea05913583a15a6_fbx/RootNode/lp/lp_Material_0/StaticBody3D" to="." method="_on_static_body_3d_body_entered"]
