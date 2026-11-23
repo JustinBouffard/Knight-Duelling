@@ -109,7 +109,7 @@ func process_following(delta: float) -> bool:
 		knight.global_position
 	)
 
-	var should_run := distance_to_knight > RUN_THRESHOLD
+	var should_run := distance_to_knight >= RUN_THRESHOLD
 
 	var speed := RUN_SPEED if should_run else WALK_SPEED
 

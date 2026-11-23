@@ -57,9 +57,7 @@ func collect_loot() -> int:
 	state_machine.loot_available = false
 
 	remove_from_group("loot")
-
-	print("Loot collected: ", loot_value)
-
+	
 	queue_free()
 
 	return loot_value

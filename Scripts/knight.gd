@@ -19,6 +19,7 @@ var input_enabled := true
 var can_slash := true
 var is_slashing := false
 var hit_bodies: Array[Node3D] = []
+var loot_collected := 0
 
 func _ready() -> void:
 	slash_hitbox.monitoring = false
@@ -108,3 +109,7 @@ func animate(is_running: bool) -> void:
 
 func set_input_enabled(value: bool) -> void:
 	input_enabled = value
+	
+func add_loot(value: int):
+	loot_collected += value
+	print("Total loot: ", loot_collected)
