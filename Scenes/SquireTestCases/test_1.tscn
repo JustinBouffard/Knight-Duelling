@@ -37,7 +37,7 @@ height = 7.154785
 height = 7.154785
 radius = 0.7792969
 
-[node name="EnemyTestingMap" type="Node3D" unique_id=1734813906]
+[node name="Test1" type="Node3D" unique_id=1734813906]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=73221003]
 environment = SubResource("Environment_r60lj")
