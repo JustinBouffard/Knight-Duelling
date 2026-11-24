@@ -6,7 +6,7 @@ extends CharacterBody3D
 @export var SPEED := 5.0
 @export var RUN_SPEED := 15.0
 @export var rotation_speed := 10.0
-@export var slash_damage := 10
+@export var slash_damage := 35
 @export var slash_duration := 0.3
 @export var slash_cooldown := 0.5
 

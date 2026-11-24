@@ -15,7 +15,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	update_animations()
+	
+	
+func update_animations():
 	animation_tree["parameters/conditions/isIdle"] = isIdle
 	animation_tree["parameters/conditions/isRunning"] = isRunning
 	animation_tree["parameters/conditions/isDead"] = isDead
 	animation_tree["parameters/conditions/isAttacking"] = isAttacking
+	

@@ -3,7 +3,7 @@ extends State
 
 func enter(_msg := {}) -> void:
 	state_machine.isDead = true
-	
+	state_machine.character_body.agent_active = false
 func exit() -> void:
 	pass
 
