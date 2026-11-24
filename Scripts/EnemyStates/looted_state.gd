@@ -2,10 +2,12 @@ class_name Looted
 extends State
 
 func enter(_msg := {}) -> void:
-	pass
+	state_machine.isDead = true
+	
+	get_tree().create_timer(10).connect("timeout", on_timer_timeout)
 	
 func exit() -> void:
 	state_machine.character_body.queue_free()
 
-func handle_input(_event: InputEvent):
-	pass
+func on_timer_timeout():
+	exit()

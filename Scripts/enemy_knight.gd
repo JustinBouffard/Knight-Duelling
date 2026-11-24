@@ -17,7 +17,7 @@ func _ready():
 	# and the navigation layout.
 	navigation_agent.path_desired_distance = 1.0
 	navigation_agent.target_desired_distance = 2.0
-
+	
 	# Make sure to not await during _ready.
 	actor_setup.call_deferred()
 
