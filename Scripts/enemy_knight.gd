@@ -6,6 +6,9 @@ var agent_active = false
 
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 
+@onready var state_machine: EnemyStateMachine = $EnemyStateMachine
+@export var loot_value: int = 10
+
 func take_damage(damage: float):
 	if not $EnemyStateMachine.state is Dead:
 		$EnemyStateMachine.health -= damage
@@ -55,6 +58,19 @@ func set_movement_target(movement_target: Vector3):
 func _on_pathfinding_set_new_target(new_target: Vector3):
 	set_movement_target(new_target)
 	movement_target.global_position = new_target
+
+func collect_loot() -> int:
+	if not state_machine.loot_available or state_machine.loot_collected:
+		return 0
+
+	state_machine.loot_collected = true
+	state_machine.loot_available = false
+
+	remove_from_group("loot")
+	
+	queue_free()
+
+	return loot_value
 
 
 func _on_detection_area_body_entered(body: Node3D) -> void:

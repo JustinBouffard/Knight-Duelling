@@ -5,13 +5,23 @@ extends Node3D
 
 var yaw := 0.0
 var pitch := -20.0
+var target_yaw := 0.0
+var target_pitch := 0.0
 var is_camera_captured := false
+@export var camera_smoothing := 18.0
 
 func _ready() -> void:
 	yaw = rotation.y
 	pitch = $SpringArm3D.rotation.x
+	target_yaw = yaw
+	target_pitch = pitch
 	$SpringArm3D.add_excluded_object(parent_character.get_rid())
 
+func _process(delta: float) -> void:
+	yaw = lerp_angle(yaw, target_yaw, 1.0 - exp(-camera_smoothing * delta))
+	pitch = lerpf(pitch, target_pitch, 1.0 - exp(-camera_smoothing * delta))
+	rotation.y = yaw
+	$SpringArm3D.rotation.x = pitch
 
 func _unhandled_input(event):
 	if event.is_action_pressed("attack"):
@@ -23,15 +33,12 @@ func _unhandled_input(event):
 		is_camera_captured = false
 
 	if event is InputEventMouseMotion and is_camera_captured:
-		yaw -= event.relative.x * mouse_sensitivity
+		target_yaw -= event.relative.x * mouse_sensitivity
 
-		pitch -= event.relative.y * mouse_sensitivity
+		target_pitch -= event.relative.y * mouse_sensitivity
 
-		pitch = clamp(
-			pitch,
+		target_pitch = clamp(
+			target_pitch,
 			deg_to_rad(-80.0),
 			deg_to_rad(60.0)
 		)
-
-		rotation.y = yaw
-		$SpringArm3D.rotation.x = pitch
