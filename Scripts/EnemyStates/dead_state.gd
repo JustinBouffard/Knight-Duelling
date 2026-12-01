@@ -3,7 +3,7 @@ extends State
 
 func enter(_msg := {}) -> void:
 	state_machine.isDead = true
-	
+	$"../../CollisionShape3D".disabled = true
 	state_machine.loot_available = true
 	state_machine.character_body.add_to_group("loot")
 	
@@ -11,5 +11,6 @@ func enter(_msg := {}) -> void:
 func exit() -> void:
 	pass
 
-func handle_input(_event: InputEvent):
-	pass
+func update(_delta: float) -> void:
+	if state_machine.loot_collected:
+		state_machine.transition_to("Looted")

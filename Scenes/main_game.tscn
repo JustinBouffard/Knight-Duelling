@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://db73nay5n7llh" path="res://Scenes/Squire.tscn" id="3_0e3vx"]
 [ext_resource type="Script" uid="uid://1p8f0h43tuol" path="res://Scripts/forest.gd" id="4_6j5ir"]
 [ext_resource type="PackedScene" uid="uid://cnn1rbbmmu2k3" path="res://Scenes/tree.tscn" id="5_mgc0q"]
+[ext_resource type="PackedScene" uid="uid://ddlimhnd1vsav" path="res://Scenes/enemy_knight.tscn" id="8_6y7pd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pu3va"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -83,3 +84,7 @@ tree_scale = 5.0
 [node name="Squire" parent="." unique_id=596783684 node_paths=PackedStringArray("knight") instance=ExtResource("3_0e3vx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06801522, 2.6792775e-05, 2.9367557)
 knight = NodePath("../Knight")
+
+[node name="EnemyKnight" parent="." unique_id=833957559 node_paths=PackedStringArray("movement_target") instance=ExtResource("8_6y7pd")]
+transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 40, 2, 0)
+movement_target = NodePath("../Knight")

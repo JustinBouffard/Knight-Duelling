@@ -42,7 +42,8 @@ func _physics_process(delta):
 
 	var current_agent_position = global_position
 	var next_path_position = navigation_agent.get_next_path_position()
-	look_at(Vector3(next_path_position.x, global_position.y, next_path_position.z), Vector3(0, 1, 0), true)
+	if not global_position == next_path_position:
+		look_at(Vector3(next_path_position.x, global_position.y, next_path_position.z), Vector3(0, 1, 0), true)
 	velocity = current_agent_position.direction_to(next_path_position) * movement_speed
 
 	# Gravity
@@ -68,7 +69,6 @@ func collect_loot() -> int:
 
 	remove_from_group("loot")
 	
-	queue_free()
 
 	return loot_value
 
