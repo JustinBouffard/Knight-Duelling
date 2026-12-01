@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://n2vtoh8pwufb"]
 
+[ext_resource type="Script" uid="uid://ccqeywdov6x7b" path="res://Scripts/world_environment.gd" id="1_18r40"]
 [ext_resource type="PackedScene" uid="uid://bwousrull45kd" path="res://Scenes/knight.tscn" id="1_l756w"]
+[ext_resource type="NavigationMesh" uid="uid://cplnpmr66ds3j" path="res://Assets/forest_nav_mesh.tres" id="2_bb2iq"]
 [ext_resource type="Material" uid="uid://bf1uxk1n4kb4c" path="res://Assets/forest_ground_06_2k.gltf/forest_ground_06.tres" id="2_pu3va"]
 [ext_resource type="PackedScene" uid="uid://db73nay5n7llh" path="res://Scenes/Squire.tscn" id="3_0e3vx"]
 [ext_resource type="Script" uid="uid://1p8f0h43tuol" path="res://Scripts/forest.gd" id="4_6j5ir"]
@@ -21,8 +23,6 @@ fog_density = 0.15
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_l756w"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_yh4yq"]
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_yh4yq"]
 material = ExtResource("2_pu3va")
 size = Vector2(1, 1)
@@ -31,6 +31,7 @@ size = Vector2(1, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=702735986]
 environment = SubResource("Environment_6j5ir")
+script = ExtResource("1_18r40")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=22684192]
 transform = Transform3D(0.9003075, 0.17084469, -0.40032303, 0, 0.91974485, 0.39251682, 0.43525445, -0.35338584, 0.8280532, 0, 0, 0)
@@ -65,10 +66,10 @@ debug_color = Color(0.9981553, 0, 0.13733846, 1)
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.06801522, 1.0000268, -0.06324445)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1353548173]
-navigation_mesh = SubResource("NavigationMesh_yh4yq")
+navigation_mesh = ExtResource("2_bb2iq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=2098782471]
-transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0, 0)
+transform = Transform3D(400, 0, 0, 0, 400, 0, 0, 0, 400, 0, 0, 0)
 mesh = SubResource("PlaneMesh_yh4yq")
 
 [node name="Forest" type="Node3D" parent="NavigationRegion3D" unique_id=1119540613]
