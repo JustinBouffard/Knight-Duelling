@@ -9,7 +9,7 @@ var regenerate = _ready
 @export var forest_radius: float = 20.0
 @export var tree_count: int = 200
 @export var rock_count: int = 300
-const custom_seed = 0
+const custom_seed = 1234567890
 
 @export var noise_scale: float = 0.08
 @export var density_threshold: float = 0.0
@@ -21,6 +21,7 @@ const custom_seed = 0
 
 
 var noise := FastNoiseLite.new()
+var rng := RandomNumberGenerator.new()
 
 
 func _ready():
@@ -33,9 +34,10 @@ func setup_noise():
 		noise.seed = randi()
 	else:
 		noise.seed = custom_seed
-	print(noise.seed)
 	noise.frequency = noise_scale
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	rng.seed = noise.seed
+	print("Seed:", rng.seed)
 
 
 func generate_forest():
@@ -52,7 +54,6 @@ func generate_forest():
 			position.x,
 			position.y
 		)
-		print(noise_value)
 		if noise_value < density_threshold:
 			continue
 
@@ -66,10 +67,10 @@ func generate_forest():
 		)
 
 		# Slightly vary the trees
-		var scale = randf_range(0.8, 1.2) * tree_scale
+		var scale = rng.randf_range(0.8, 1.2) * tree_scale
 		tree.scale = Vector3.ONE * scale
 
-		tree.rotation.y = randf() * TAU
+		tree.rotation.y = rng.randf() * TAU
 	
 	# Rocks
 	for i in rock_count:
@@ -79,7 +80,6 @@ func generate_forest():
 			position.x,
 			position.y
 		)
-		print(noise_value)
 		if noise_value < density_threshold:
 			continue
 
@@ -93,14 +93,16 @@ func generate_forest():
 		)
 		
 		rock.rotation.y = randf() * TAU
-		var scale = randf_range(0.8, 1.2) * rock_scale
+		var scale = rng.randf_range(0.8, 1.2) * rock_scale
 		rock.scale = Vector3.ONE * scale
+	print("Seed:", noise.seed)
 
 
 func random_position_in_circle() -> Vector2:
-	var angle = randf() * TAU
-	var distance = sqrt(randf()) * forest_radius
-
+	var angle = rng.randf() * TAU
+	var distance = sqrt(rng.randf() * forest_radius)
+	
+	
 	return Vector2(
 		cos(angle) * distance,
 		sin(angle) * distance

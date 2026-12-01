@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://bf1uxk1n4kb4c" path="res://Assets/forest_ground_06_2k.gltf/forest_ground_06.tres" id="2_pu3va"]
 [ext_resource type="PackedScene" uid="uid://db73nay5n7llh" path="res://Scenes/Squire.tscn" id="3_0e3vx"]
 [ext_resource type="Script" uid="uid://1p8f0h43tuol" path="res://Scripts/forest.gd" id="4_6j5ir"]
+[ext_resource type="PackedScene" uid="uid://cnn1rbbmmu2k3" path="res://Scenes/tree.tscn" id="5_mgc0q"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pu3va"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,12 +17,11 @@ sky_material = SubResource("ProceduralSkyMaterial_pu3va")
 background_mode = 2
 sky = SubResource("Sky_0e3vx")
 glow_enabled = true
+fog_density = 0.15
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_l756w"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_yh4yq"]
-vertices = PackedVector3Array(-499.5, 0.5, -499.5, -499.5, 0.5, 499.5, 499.5, 0.5, 499.5, 499.5, 0.5, -499.5)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yh4yq"]
 material = ExtResource("2_pu3va")
@@ -42,22 +42,22 @@ shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
 [node name="Wall1" type="CollisionShape3D" parent="WorldBoundary" unique_id=755954107]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -250, 0, 0)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -100, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
 [node name="Wall2" type="CollisionShape3D" parent="WorldBoundary" unique_id=554028642]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 250, 0, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 100, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
 [node name="Wall3" type="CollisionShape3D" parent="WorldBoundary" unique_id=554929515]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -250)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -100)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
 [node name="Wall4" type="CollisionShape3D" parent="WorldBoundary" unique_id=716573218]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 250)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 100)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
@@ -71,9 +71,14 @@ navigation_mesh = SubResource("NavigationMesh_yh4yq")
 transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0, 0)
 mesh = SubResource("PlaneMesh_yh4yq")
 
+[node name="Forest" type="Node3D" parent="NavigationRegion3D" unique_id=1119540613]
+script = ExtResource("4_6j5ir")
+tree_scene = ExtResource("5_mgc0q")
+forest_radius = 30000.0
+tree_count = 1000
+rock_count = 0
+tree_scale = 5.0
+
 [node name="Squire" parent="." unique_id=596783684 node_paths=PackedStringArray("knight") instance=ExtResource("3_0e3vx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06801522, 2.6792775e-05, 2.9367557)
 knight = NodePath("../Knight")
-
-[node name="Forest" type="Node3D" parent="." unique_id=1119540613]
-script = ExtResource("4_6j5ir")
