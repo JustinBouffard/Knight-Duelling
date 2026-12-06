@@ -2988,6 +2988,11 @@ xfade_time = 0.2
 advance_mode = 2
 advance_condition = &"isAttacking"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_idle_attack"]
+xfade_time = 0.2
+advance_mode = 2
+advance_condition = &"isAttacking"
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qq2mn"]
 xfade_time = 0.2
 advance_mode = 2
@@ -3003,7 +3008,7 @@ states/Running/position = Vector2(449.3333, 144)
 states/Slash/node = SubResource("AnimationNodeAnimation_eb1p7")
 states/Slash/position = Vector2(474.6667, -10.444443)
 states/Start/position = Vector2(59.33333, 75.99999)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ppxs7"), "Idle", "Dead", SubResource("AnimationNodeStateMachineTransition_fly5r"), "Slash", "Dead", SubResource("AnimationNodeStateMachineTransition_x7e8p"), "Running", "Dead", SubResource("AnimationNodeStateMachineTransition_e2kqc"), "Idle", "Running", SubResource("AnimationNodeStateMachineTransition_kogip"), "Running", "Idle", SubResource("AnimationNodeStateMachineTransition_yylup"), "Running", "Slash", SubResource("AnimationNodeStateMachineTransition_vxjou"), "Slash", "Running", SubResource("AnimationNodeStateMachineTransition_qq2mn")]
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ppxs7"), "Idle", "Dead", SubResource("AnimationNodeStateMachineTransition_fly5r"), "Slash", "Dead", SubResource("AnimationNodeStateMachineTransition_x7e8p"), "Running", "Dead", SubResource("AnimationNodeStateMachineTransition_e2kqc"), "Idle", "Running", SubResource("AnimationNodeStateMachineTransition_kogip"), "Idle", "Slash", SubResource("AnimationNodeStateMachineTransition_idle_attack"), "Running", "Idle", SubResource("AnimationNodeStateMachineTransition_yylup"), "Running", "Slash", SubResource("AnimationNodeStateMachineTransition_vxjou"), "Slash", "Running", SubResource("AnimationNodeStateMachineTransition_qq2mn")]
 graph_offset = Vector2(82, -54)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_yh4yq"]

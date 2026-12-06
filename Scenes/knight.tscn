@@ -3292,6 +3292,32 @@ states/SwordAndShieldWalk/position = Vector2(688.5, 3.78125)
 transitions = ["Start", "SwordAndShieldIdle", SubResource("AnimationNodeStateMachineTransition_5h62n"), "SwordAndShieldIdle", "SwordAndShieldWalk", SubResource("AnimationNodeStateMachineTransition_ogjxi"), "SwordAndShieldIdle", "SwordAndShieldRun", SubResource("AnimationNodeStateMachineTransition_rslyr"), "SwordAndShieldWalk", "SwordAndShieldIdle", SubResource("AnimationNodeStateMachineTransition_nf5tg"), "SwordAndShieldRun", "SwordAndShieldIdle", SubResource("AnimationNodeStateMachineTransition_3ejob"), "SwordAndShieldIdle", "SwordAndShieldSlash", SubResource("AnimationNodeStateMachineTransition_d3yjk"), "SwordAndShieldRun", "SwordAndShieldSlash", SubResource("AnimationNodeStateMachineTransition_ooq44"), "SwordAndShieldWalk", "SwordAndShieldSlash", SubResource("AnimationNodeStateMachineTransition_qfryc"), "SwordAndShieldSlash", "SwordAndShieldIdle", SubResource("AnimationNodeStateMachineTransition_mlj5a"), "SwordAndShieldWalk", "SwordAndShieldRun", SubResource("AnimationNodeStateMachineTransition_1uxch"), "SwordAndShieldRun", "SwordAndShieldWalk", SubResource("AnimationNodeStateMachineTransition_qju0v")]
 graph_offset = Vector2(195, -37)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_background"]
+bg_color = Color(0.08, 0.1, 0.13, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.32, 0.36, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.16, 0.72, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knight_blood"]
+albedo_color = Color(0.57925385, 1.973361e-06, 3.85046e-07, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_knight_blood"]
+material = SubResource("StandardMaterial3D_knight_blood")
+height = 2.0
+
 [node name="Knight" type="CharacterBody3D" unique_id=1478070361 node_paths=PackedStringArray("camera", "player_model", "slash_hitbox")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 script = ExtResource("1_rslyr")
@@ -6217,3 +6243,35 @@ parameters/conditions/is_idle = false
 parameters/conditions/is_running = false
 parameters/conditions/is_slashing = false
 parameters/conditions/is_walking = false
+
+[node name="Blood" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 100
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_knight_blood")
+particle_flag_align_y = true
+direction = Vector3(0, 0, 1)
+spread = 180.0
+gravity = Vector3(0, -185.39, 0)
+initial_velocity_min = 69.15
+initial_velocity_max = 106.38
+scale_amount_min = 0.05
+scale_amount_max = 0.1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 50.0
+grow_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_health_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false

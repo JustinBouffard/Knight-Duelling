@@ -84,5 +84,10 @@ func _on_detection_area_body_exited(body: Node3D) -> void:
 
 
 func _on_attack_area_body_entered(body: Node3D) -> void:
-	if body.name == "Knight" and $EnemyStateMachine.state is Chasing:
-		$EnemyStateMachine.transition_to("Attacking")
+	if body.name != "Knight":
+		return
+
+	if state_machine.state is EnemyIdle:
+		state_machine.transition_to("Chasing")
+	elif state_machine.state is Chasing:
+		state_machine.transition_to("Attacking")

@@ -19,7 +19,7 @@ extends CharacterBody3D
 @export var RUN_CONFIRM_TIME := 0.18
 @export var WALK_CONFIRM_TIME := 0.28
 
-@export var PICKUP_DISTANCE := 1.5
+@export var PICKUP_DISTANCE := 0.35
 
 # Maximum distance at which the squire detects loot
 @export var LOOT_DETECTION_RADIUS := 15.0
@@ -50,8 +50,8 @@ var run_state_timer := 0.0
 
 func _ready() -> void:
 
-	navigation_agent.path_desired_distance = 0.5
-	navigation_agent.target_desired_distance = 0.8
+	navigation_agent.path_desired_distance = 0.25
+	navigation_agent.target_desired_distance = 0.25
 
 	animation_tree.active = true
 
@@ -154,9 +154,9 @@ func process_running_to_loot(delta: float) -> bool:
 		current_state = SquireState.FOLLOWING
 		return false
 
-	var distance := global_position.distance_to(
-		current_loot.global_position
-	)
+	var loot_offset := current_loot.global_position - global_position
+	loot_offset.y = 0.0
+	var distance := loot_offset.length()
 
 	# Reached the enemy corpse.
 	if distance <= PICKUP_DISTANCE:

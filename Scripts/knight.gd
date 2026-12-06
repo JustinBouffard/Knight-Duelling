@@ -9,6 +9,7 @@ extends CharacterBody3D
 @export var slash_damage := 35
 @export var slash_duration := 0.3
 @export var slash_cooldown := 0.5
+@export var max_health := 100.0
 @export var movement_deadzone := 0.15
 @export var facing_deadzone := 2.0
 @export var stop_deceleration := 25.0
@@ -17,17 +18,34 @@ const MIN_FOV := 25.0
 const MAX_FOV := 150.0
 
 @onready var animation_tree: AnimationTree = $AnimationTree
+@onready var health_bar: ProgressBar = $CanvasLayer/HealthBar
+@onready var blood: CPUParticles3D = $Blood
 
 var input_enabled := true
 var can_slash := true
 var is_slashing := false
 var hit_bodies: Array[Node3D] = []
 var loot_collected := 0
+var health := 100.0
 
 func _ready() -> void:
 	slash_hitbox.monitoring = false
 	slash_hitbox.body_entered.connect(_on_slash_hit)
 	animation_tree.active = true
+	health = max_health
+	health_bar.max_value = max_health
+	_update_health_bar()
+
+func handle_hit(damage: float) -> void:
+	if damage <= 0.0 or health <= 0.0:
+		return
+
+	health = maxf(health - damage, 0.0)
+	_update_health_bar()
+	blood.restart()
+
+func _update_health_bar() -> void:
+	health_bar.value = health
 
 func _physics_process(delta: float) -> void:
 	if not input_enabled:

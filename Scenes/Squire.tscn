@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://db73nay5n7llh"]
+[gd_scene format=4 uid="uid://udk4ry1i857j"]
 
 [ext_resource type="Script" uid="uid://c30f60glroiop" path="res://Scripts/squire.gd" id="1_as4ox"]
 [ext_resource type="Texture2D" uid="uid://dbc1yyrn7hpof" path="res://Assets/Squire/squire_0.png" id="1_jnk62"]
