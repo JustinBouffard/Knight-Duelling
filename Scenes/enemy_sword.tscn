@@ -60,7 +60,7 @@ transform = Transform3D(-0.7889774, 32.55123, 145.92136, -26.339432, -143.67133,
 script = ExtResource("1_7qswu")
 
 [node name="Sketchfab_model" type="Node3D" parent="." unique_id=1038144677]
-transform = Transform3D(0.47394383, 0, 0, 0, 0.47394365, 0, 0, 0, 0.47394365, 0, 0, 0.44770688)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0.44770688)
 
 [node name="b28ee4a0efaa4588bea05913583a15a6_fbx" type="Node3D" parent="Sketchfab_model" unique_id=1178545868]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
