@@ -19,6 +19,7 @@ const MAX_FOV := 150.0
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var health_bar: ProgressBar = $CanvasLayer/HealthBar
+@onready var money_label: Label = $CanvasLayer/MoneyLabel
 @onready var blood: CPUParticles3D = $Blood
 
 var input_enabled := true
@@ -161,4 +162,5 @@ func set_input_enabled(value: bool) -> void:
 	
 func add_loot(value: int):
 	loot_collected += value
+	money_label.text = "$%d" % loot_collected
 	print("Total loot: ", loot_collected)
