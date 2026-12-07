@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://bqb567y1lfq8x"]
 
 [ext_resource type="Script" uid="uid://q3ltmi5a8cgd" path="res://Scripts/enemy_spawner.gd" id="1_8h7h8"]
-[ext_resource type="PackedScene" uid="uid://ddlimhnd1vsav" path="res://Scenes/enemy_knight.tscn" id="2_cdqhx"]
 
 [node name="EnemySpawner" type="Node3D" unique_id=779865678]
 script = ExtResource("1_8h7h8")
-enemy_scene = ExtResource("2_cdqhx")
 
 [node name="RespawnTimer" type="Timer" parent="." unique_id=528896835]
 wait_time = 10.0
+one_shot = true
 
 [connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]
