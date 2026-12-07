@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @export var movement_speed: float = 10.0
-@export var movement_target: Node3D
+@onready var movement_target: Node3D = $"../Knight"
 var agent_active = false
 
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
