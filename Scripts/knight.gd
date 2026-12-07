@@ -60,6 +60,15 @@ func _physics_process(delta: float) -> void:
 
 	var is_running := false
 	if is_slashing:
+		var camera_forward := -camera.global_transform.basis.z
+		camera_forward.y = 0.0
+		if camera_forward.length_squared() > 0.0001:
+			var target_facing := atan2(camera_forward.x, camera_forward.z)
+			player_model.rotation.y = lerp_angle(
+				player_model.rotation.y,
+				target_facing,
+				1.0 - exp(-rotation_speed * delta)
+			)
 		velocity.x = 0
 		velocity.z = 0
 	else:
