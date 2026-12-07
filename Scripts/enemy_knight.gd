@@ -7,15 +7,24 @@ var agent_active = false
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 
 @onready var state_machine: EnemyStateMachine = $EnemyStateMachine
+@onready var health_bar_viewport: SubViewport = $HealthBarViewport
+@onready var health_bar: ProgressBar = $HealthBarViewport/HealthBar
+@onready var health_bar_sprite: Sprite3D = $HealthBarSprite
 @export var loot_value: int = 10
 
 func take_damage(damage: float):
-	if not $EnemyStateMachine.state is Dead:
-		$EnemyStateMachine.health -= damage
+	if not state_machine.state is Dead:
+		state_machine.health -= damage
+		health_bar.value = state_machine.health
+		health_bar_sprite.visible = state_machine.health > 0.0
 		print("enemy -", damage, "hp")
 		$Blood.emitting = true
 
 func _ready():
+	health_bar_sprite.texture = health_bar_viewport.get_texture()
+	health_bar.value = state_machine.health
+	health_bar_sprite.visible = state_machine.health > 0.0
+
 	# These values need to be adjusted for the actor's speed
 	# and the navigation layout.
 	navigation_agent.path_desired_distance = 1.0
