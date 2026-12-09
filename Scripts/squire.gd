@@ -49,6 +49,7 @@ var run_state_timer := 0.0
 
 
 func _ready() -> void:
+	add_to_group("squire")
 
 	navigation_agent.path_desired_distance = 0.25
 	navigation_agent.target_desired_distance = 0.25
@@ -57,6 +58,10 @@ func _ready() -> void:
 
 	# Wait for navigation initialization.
 	await get_tree().physics_frame
+
+
+func upgrade_loot_speed(seconds: float) -> void:
+	LOOT_COLLECT_DURATION = maxf(0.3, LOOT_COLLECT_DURATION - seconds)
 
 
 func _physics_process(delta: float) -> void:

@@ -6273,6 +6273,43 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 32
 text = "$0"
 
+[node name="ShopToggle" type="Button" parent="CanvasLayer"]
+offset_left = 240.0
+offset_top = 24.0
+offset_right = 390.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 24
+text = "V: SHOP"
+
+[node name="ShopPanel" type="PanelContainer" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -310.0
+offset_right = 380.0
+offset_bottom = 310.0
+visible = false
+
+[node name="ShopContent" type="VBoxContainer" parent="CanvasLayer/ShopPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ShopTitle" type="Label" parent="CanvasLayer/ShopPanel/ShopContent"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SHOP UPGRADES"
+
+[node name="ShopUpgradeList" type="VBoxContainer" parent="CanvasLayer/ShopPanel/ShopContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ShopHint" type="Label" parent="CanvasLayer/ShopPanel/ShopContent"]
+layout_mode = 2
+text = "Press V or click SHOP to close"
+
 [node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
 anchor_left = 1.0
 anchor_right = 1.0
