@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal died
+
 @export var camera: Camera3D
 @export var player_model: Node3D
 @export var slash_hitbox: Area3D
@@ -30,6 +32,9 @@ var loot_collected := 0
 var health := 100.0
 
 func _ready() -> void:
+	$SlashSound.bus = &"SFX"
+	$HurtSound.bus = &"SFX"
+	$LootSound.bus = &"SFX"
 	slash_hitbox.monitoring = false
 	slash_hitbox.body_entered.connect(_on_slash_hit)
 	animation_tree.active = true
@@ -44,6 +49,15 @@ func handle_hit(damage: float) -> void:
 	health = maxf(health - damage, 0.0)
 	_update_health_bar()
 	blood.restart()
+	if health <= 0.0:
+		input_enabled = false
+		can_slash = false
+		is_slashing = false
+		velocity = Vector3.ZERO
+		slash_hitbox.set_deferred("monitoring", false)
+		died.emit()
+	elif $HurtSound.stream:
+		$HurtSound.play()
 
 func _update_health_bar() -> void:
 	health_bar.value = health
@@ -128,20 +142,22 @@ func _unhandled_input(event: InputEvent) -> void:
 				camera.fov = clamp(camera.fov - 1, MIN_FOV, MAX_FOV)
 
 func slash() -> void:
+	if $SlashSound.stream:
+		$SlashSound.play()
 	can_slash = false
 	is_slashing = true
 	hit_bodies.clear()
 	slash_hitbox.set_deferred("monitoring", true)
 
-	await get_tree().create_timer(slash_duration).timeout
+	await get_tree().create_timer(slash_duration, false).timeout
 	slash_hitbox.set_deferred("monitoring", false)
 	is_slashing = false
 
-	await get_tree().create_timer(slash_cooldown).timeout
+	await get_tree().create_timer(slash_cooldown, false).timeout
 	can_slash = true
 
 func _on_slash_hit(body: Node3D) -> void:
-	if body == self or body in hit_bodies:
+	if health <= 0.0 or body == self or body in hit_bodies:
 		return
 	hit_bodies.append(body)
 	if body.has_method("take_damage"):
@@ -172,4 +188,6 @@ func set_input_enabled(value: bool) -> void:
 func add_loot(value: int):
 	loot_collected += value
 	money_label.text = "$%d" % loot_collected
+	if value > 0 and $LootSound.stream:
+		$LootSound.play()
 	print("Total loot: ", loot_collected)
