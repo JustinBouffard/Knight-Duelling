@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var spawner_scene = preload("res://Scenes/enemy_spawner.tscn")
 var area_radius: float = 15000
-var spawner_count: int = 50
+var spawner_count: int = 75
 const custom_seed = 76543125572
 var max_spawners = 200
 var enemy_difficulty = 0
@@ -45,6 +45,7 @@ var noise := FastNoiseLite.new()
 var rng := RandomNumberGenerator.new()
 
 func on_difficulty_increased(difficulty: int):
+	enemy_difficulty = difficulty
 	if difficulty > 10:
 		return
 	var multiplier = 1.1 ** float(difficulty)
