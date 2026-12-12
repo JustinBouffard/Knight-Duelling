@@ -15,10 +15,15 @@ run/main_scene="uid://n2vtoh8pwufb"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EnemyManager="*uid://ptf4fqgp7eco"
+
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep_width"
 
 [input]
 

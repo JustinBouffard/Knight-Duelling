@@ -71,6 +71,7 @@ radius = 0.10449219
 height = 1.2900391
 
 [node name="Tree" type="Node3D" unique_id=1313056754]
+visible = false
 
 [node name="Sketchfab_Scene" type="Node3D" parent="." unique_id=906850168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5452661, 1.1911321, -0.2292462)
@@ -82,15 +83,15 @@ transform = Transform3D(-0.002392698, 1.3877788e-17, -0.99999714, 0.98490775, -0
 transform = Transform3D(1, 1.4901161e-08, -8.731149e-11, 1.4901161e-08, 1, -2.910383e-11, 1.5279511e-10, -2.910383e-11, 1, -0.111839056, -1.7375156, -1.2209265)
 
 [node name="Object_2" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/raw2_obj_cleaner_gles" unique_id=820597858]
-visibility_range_end = 30.0
+visibility_range_end = 40.0
 mesh = SubResource("ArrayMesh_52seb")
 
 [node name="Object_3" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/raw2_obj_cleaner_gles" unique_id=998636608]
-visibility_range_end = 30.0
+visibility_range_end = 40.0
 mesh = SubResource("ArrayMesh_2g6na")
 
 [node name="Object_4" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/raw2_obj_cleaner_gles" unique_id=2085232321]
-visibility_range_end = 30.0
+visibility_range_end = 40.0
 mesh = SubResource("ArrayMesh_ecst2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=338513385]

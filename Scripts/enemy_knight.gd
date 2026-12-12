@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @export var movement_speed: float = 10.0
-@onready var movement_target: Node3D = $"../Knight"
+@onready var movement_target: Node3D = $"../../Knight"
 var agent_active = false
 
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
@@ -48,16 +48,16 @@ func _physics_process(delta):
 	if (not agent_active) or navigation_agent.is_navigation_finished():
 		velocity = Vector3.ZERO
 		return
-
-	var current_agent_position = global_position
-	var next_path_position = navigation_agent.get_next_path_position()
-	if not global_position == next_path_position:
-		look_at(Vector3(next_path_position.x, global_position.y, next_path_position.z), Vector3(0, 1, 0), true)
-	velocity = current_agent_position.direction_to(next_path_position) * movement_speed
-
+		
 	# Gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		
+	var current_agent_position = global_position
+	var next_path_position = navigation_agent.get_next_path_position()
+	look_at(Vector3(next_path_position.x, global_position.y, next_path_position.z), Vector3(0, 1, 0), true)
+	velocity = current_agent_position.direction_to(next_path_position) * movement_speed
+
 
 	move_and_slide()
 

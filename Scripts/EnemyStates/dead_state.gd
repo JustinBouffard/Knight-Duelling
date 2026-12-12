@@ -2,6 +2,7 @@ class_name Dead
 extends State
 
 func enter(_msg := {}) -> void:
+	EnemyManager.kill()
 	state_machine.isDead = true
 	$"../../CollisionShape3D".disabled = true
 	state_machine.loot_available = true
