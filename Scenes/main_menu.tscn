@@ -6,6 +6,22 @@
 [ext_resource type="AudioStream" uid="uid://51wghtyiyafd" path="res://Music/deuslower-mountain-knight-castle-medieval-fantasy-orchestral-music-264986.mp3" id="3_n45e2"]
 [ext_resource type="PackedScene" path="res://Scenes/menu_blood.tscn" id="4"]
 
+[sub_resource type="StyleBoxFlat" id="InstructionsPanel"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.055, 0.045, 0.04, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.57, 0.43, 0.29, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="MainMenu" type="Control" unique_id=1786382651]
 layout_mode = 3
 anchors_preset = 15
@@ -56,6 +72,11 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Play"
 
+[node name="Instructions" type="Button" parent="Center/MainButtons" unique_id=1639022603]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Instructions"
+
 [node name="Settings" type="Button" parent="Center/MainButtons" unique_id=1552230134]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
@@ -70,8 +91,84 @@ text = "Quit"
 visible = false
 layout_mode = 2
 
+[node name="Instructions" type="PanelContainer" parent="." unique_id=1962316473]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.06
+anchor_right = 0.88
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("InstructionsPanel")
+
+[node name="Content" type="VBoxContainer" parent="Instructions" unique_id=1635928372]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Instructions/Content" unique_id=1505426615]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Instructions/Content" unique_id=1454829675]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/scrollbar_h_separation = 20
+horizontal_scroll_mode = 0
+
+[node name="Sections" type="VBoxContainer" parent="Instructions/Content/Scroll" unique_id=1812938846]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="GoalTitle" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=2098453010]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "YOUR GOAL"
+
+[node name="Goal" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=1652345950]
+layout_mode = 2
+text = "Survive as long as you can. Defeat enemies and avoid their attacks. The game ends when your health reaches zero."
+autowrap_mode = 3
+
+[node name="ControlsTitle" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=303656688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CONTROLS"
+
+[node name="Controls" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=683944044]
+layout_mode = 2
+text = "WASD - Move
+Shift - Run
+Left click - Attack and capture the mouse
+Mouse movement - Look around
+Mouse wheel - Zoom
+V - Open or close the shop
+Esc - Pause and access settings"
+autowrap_mode = 3
+
+[node name="ShopTitle" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=1417921787]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "THE SHOP"
+
+[node name="Shop" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=1603952654]
+layout_mode = 2
+text = "Your squire collects gold from nearby defeated enemies. Press V to open the shop. Spend gold on damage, movement speed, or faster squire looting."
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Instructions/Content" unique_id=1210529610]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Back"
+
 [connection signal="finished" from="Music" to="Music" method="play"]
 [connection signal="pressed" from="Center/MainButtons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Center/MainButtons/Instructions" to="." method="_on_instructions_pressed"]
 [connection signal="pressed" from="Center/MainButtons/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Center/MainButtons/Quit" to="." method="_on_quit_pressed"]
 [connection signal="back_pressed" from="Center/Settings" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Instructions/Content/Back" to="." method="_on_instructions_back_pressed"]
