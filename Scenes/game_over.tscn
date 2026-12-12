@@ -56,6 +56,16 @@ theme_override_font_sizes/font_size = 42
 text = "GAME OVER"
 horizontal_alignment = 1
 
+[node name="Score" type="Label" parent="Center/Buttons"]
+layout_mode = 2
+text = "KILLS: 0"
+horizontal_alignment = 1
+
+[node name="BestScore" type="Label" parent="Center/Buttons"]
+layout_mode = 2
+text = "BEST: 0 KILLS"
+horizontal_alignment = 1
+
 [node name="Retry" type="Button" parent="Center/Buttons" unique_id=1691930096]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2

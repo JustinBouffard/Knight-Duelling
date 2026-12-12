@@ -7,6 +7,7 @@ extends Control
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	$Center/MainButtons/BestScore.text = "BEST: %d KILLS" % EnemyManager.best_score
 	$Music.bus = &"Music"
 	if $Music.stream:
 		$Music.play()

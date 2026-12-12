@@ -3045,7 +3045,7 @@ height = 2.0
 
 [node name="EnemyKnight" type="CharacterBody3D" unique_id=833957559]
 script = ExtResource("1_qq2mn")
-movement_speed = 5.5
+movement_speed = 3.5
 
 [node name="AttackSound" type="AudioStreamPlayer3D" parent="." unique_id=808413493]
 stream = ExtResource("2_x7e8p")

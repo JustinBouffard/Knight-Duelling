@@ -22,5 +22,5 @@ func update(_delta: float) -> void:
 		state_machine.transition_to("Dead")
 		
 func on_animation_finished(anim_name: StringName):
-	if anim_name == "Slash":
+	if anim_name == "Slash" and state_machine.state == self and state_machine.health > 0:
 		state_machine.transition_to("Chasing")

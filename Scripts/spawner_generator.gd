@@ -5,29 +5,7 @@ var area_radius: float = 15000
 var spawner_count: int = 50
 const custom_seed = 67584392074
 var max_spawners = 200
-var enemy_difficulty = 0
-var variants = [{
-		# Fast
-		"speed_multi" : 2,
-		"damage_multi" : 1,
-		"health_multi" : 1
-	},{
-		# Strong
-		"speed_multi" : 1,
-		"damage_multi" : 2,
-		"health_multi" : 1
-	},{
-		# Tanky
-		"speed_multi" : 1,
-		"damage_multi" : 1,
-		"health_multi" : 2
-	},{
-		# Boss
-		"speed_multi" : 2,
-		"damage_multi" : 2,
-		"health_multi" : 2
-	}
-]
+var generated_spawner_attempts := 0
 
 @export var noise_scale: float = 0.08
 @export var density_threshold: float = 0.0
@@ -41,9 +19,8 @@ var rng := RandomNumberGenerator.new()
 func on_difficulty_increased(difficulty: int):
 	if difficulty > 10:
 		return
-	enemy_difficulty = difficulty
 	var multiplier = 1.1 ** float(difficulty)
-	generate_spawners(multiplier)
+	generate_spawners.call_deferred(multiplier)
 
 func _ready():
 	EnemyManager.difficulty_increased.connect(on_difficulty_increased)
@@ -66,10 +43,8 @@ func generate_spawners(multiplier: float):
 	if not enabled:
 		return 
 		
-	for child in get_children():
-		child.queue_free()
-	# Trees
-	for i in clamp(int(spawner_count * multiplier), 0, max_spawners):
+	var target_count: int = clampi(int(spawner_count * multiplier), 0, max_spawners)
+	for i in range(generated_spawner_attempts, target_count):
 		var position = random_position_in_circle()
 
 		var noise_value = noise.get_noise_2d(
@@ -87,9 +62,7 @@ func generate_spawners(multiplier: float):
 			0.97,
 			position.y
 		)
-		if enemy_difficulty > 2 and rng.randi_range(0, 9) < enemy_difficulty:
-			spawner.add_variant(variants[rng.randi_range(0, variants.size() - 1)])
-	
+	generated_spawner_attempts = maxi(generated_spawner_attempts, target_count)
 
 func random_position_in_circle() -> Vector2:
 	var angle = rng.randf() * TAU

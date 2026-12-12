@@ -2,11 +2,19 @@ extends Node3D
 
 @onready var music: AudioStreamPlayer = $Music
 
+func _enter_tree() -> void:
+	EnemyManager.reset_run()
+
 func _ready() -> void:
 	$Knight.died.connect(_on_knight_died)
+	EnemyManager.score_changed.connect(_update_score)
+	_update_score(EnemyManager.kills)
 	music.bus = &"Music"
 	if music.stream:
 		music.play()
+
+func _update_score(score: int) -> void:
+	$Knight/CanvasLayer/ScoreLabel.text = "KILLS: %d" % score
 
 func _on_knight_died() -> void:
 	$PauseMenu.disable_pause()

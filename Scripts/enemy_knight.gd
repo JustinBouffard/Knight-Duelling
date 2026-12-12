@@ -1,13 +1,10 @@
 extends CharacterBody3D
 
 @export var movement_speed: float = 10.0
+@export var navigation_update_interval := 0.2
 @onready var movement_target: Node3D = $"../../Knight"
 var agent_active = false
-var strong_color = Color("d7b612")
-var fast_color = Color("000098")
-var tank_color = Color("006200")
-var boss_color = Color("000000")
-var armor_material
+var navigation_update_timer := 0.0
 
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 
@@ -17,50 +14,16 @@ var armor_material
 @onready var health_bar_sprite: Sprite3D = $HealthBarSprite
 @export var loot_value: int = 10
 
-func set_variant_color(variant: Dictionary) -> void:
-	var speed_multiplier := float(variant.get("speed_multi", 1.0))
-	var damage_multiplier := float(variant.get("damage_multi", 1.0))
-	var health_multiplier := float(variant.get("health_multi", 1.0))
-	var variant_color: Color
-
-	if speed_multiplier > 1.0 and damage_multiplier > 1.0 and health_multiplier > 1.0:
-		variant_color = boss_color
-	elif speed_multiplier > 1.0:
-		variant_color = fast_color
-	elif damage_multiplier > 1.0:
-		variant_color = strong_color
-	elif health_multiplier > 1.0:
-		variant_color = tank_color
-	else:
-		return
-
-	var skeleton_path := "AuxScene/Node/Skeleton3D/"
-	var body_armor := get_node(skeleton_path + "Body") as MeshInstance3D
-	armor_material = _tinted_material(body_armor, variant_color)
-	body_armor.set_surface_override_material(0, armor_material)
-
-	var lower_armor := get_node(skeleton_path + "Lower_Armor") as MeshInstance3D
-	lower_armor.set_surface_override_material(0, _tinted_material(lower_armor, variant_color))
-
-
-func _tinted_material(mesh: MeshInstance3D, tint: Color) -> StandardMaterial3D:
-	var base_material := mesh.get_active_material(0) as StandardMaterial3D
-	if base_material == null:
-		push_error("Enemy armor surface must use a StandardMaterial3D.")
-		return null
-
-	var tinted := base_material.duplicate() as StandardMaterial3D
-	tinted.albedo_color = tint
-	return tinted
-
 func take_damage(damage: float):
-	if not state_machine.state is Dead:
+	if damage > 0.0 and state_machine.health > 0.0 and not state_machine.state is Dead:
 		state_machine.health -= damage
 		health_bar.value = state_machine.health
 		health_bar_sprite.visible = state_machine.health > 0.0
 		print("enemy -", damage, "hp")
 		$Blood.emitting = true
-		if damage > 0.0 and state_machine.health > 0.0 and $HurtSound.stream:
+		if state_machine.health <= 0.0:
+			EnemyManager.kill()
+		if state_machine.health > 0.0 and $HurtSound.stream:
 			$HurtSound.play()
 
 func _ready():
@@ -89,21 +52,24 @@ func actor_setup():
 
 func _physics_process(delta):
 	if agent_active:
-		set_movement_target(movement_target.global_position)
-	
-	if (not agent_active) or navigation_agent.is_navigation_finished():
-		velocity = Vector3.ZERO
-		return
-		
-	# Gravity
+		navigation_update_timer -= delta
+		if navigation_update_timer <= 0.0:
+			set_movement_target(movement_target.global_position)
+			navigation_update_timer = navigation_update_interval
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		
-	var current_agent_position = global_position
-	var next_path_position = navigation_agent.get_next_path_position()
-	look_at(Vector3(next_path_position.x, global_position.y, next_path_position.z), Vector3(0, 1, 0), true)
-	velocity = current_agent_position.direction_to(next_path_position) * movement_speed
 
+	velocity.x = 0.0
+	velocity.z = 0.0
+	if agent_active and not navigation_agent.is_navigation_finished():
+		var direction := navigation_agent.get_next_path_position() - global_position
+		direction.y = 0.0
+		if direction.length_squared() > 0.0001:
+			direction = direction.normalized()
+			look_at(global_position + direction, Vector3.UP, true)
+			velocity.x = direction.x * movement_speed
+			velocity.z = direction.z * movement_speed
 
 	move_and_slide()
 
@@ -129,8 +95,9 @@ func collect_loot() -> int:
 
 
 func _on_detection_area_body_entered(body: Node3D) -> void:
-	if body.name == "Knight":
+	if body.name == "Knight" and state_machine.health > 0.0:
 		agent_active = true
+		navigation_update_timer = 0.0
 	
 
 func _on_detection_area_body_exited(body: Node3D) -> void:

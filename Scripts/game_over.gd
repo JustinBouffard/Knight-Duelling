@@ -2,6 +2,8 @@ extends Control
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	$Center/Buttons/Score.text = "KILLS: %d" % EnemyManager.kills
+	$Center/Buttons/BestScore.text = "BEST: %d KILLS" % EnemyManager.best_score
 	$Music.bus = &"Music"
 	$DeathSound.bus = &"SFX"
 	if $Music.stream:

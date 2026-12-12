@@ -6,7 +6,7 @@ func enter(_msg := {}) -> void:
 	var sound: AudioStreamPlayer3D = $"../../DeathSound"
 	if sound.stream:
 		sound.play()
-	$"../../CollisionShape3D".disabled = true
+	state_machine.character_body.collision_layer = 0
 	state_machine.loot_available = true
 	state_machine.character_body.add_to_group("loot")
 	
