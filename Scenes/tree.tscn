@@ -71,7 +71,6 @@ radius = 0.10449219
 height = 1.2900391
 
 [node name="Tree" type="Node3D" unique_id=1313056754]
-visible = false
 
 [node name="Sketchfab_Scene" type="Node3D" parent="." unique_id=906850168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5452661, 1.1911321, -0.2292462)
