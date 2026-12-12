@@ -19,8 +19,13 @@ func take_damage(damage: float):
 		health_bar_sprite.visible = state_machine.health > 0.0
 		print("enemy -", damage, "hp")
 		$Blood.emitting = true
+		if damage > 0.0 and state_machine.health > 0.0 and $HurtSound.stream:
+			$HurtSound.play()
 
 func _ready():
+	$AttackSound.bus = &"SFX"
+	$HurtSound.bus = &"SFX"
+	$DeathSound.bus = &"SFX"
 	health_bar_sprite.texture = health_bar_viewport.get_texture()
 	health_bar.value = state_machine.health
 	health_bar_sprite.visible = state_machine.health > 0.0

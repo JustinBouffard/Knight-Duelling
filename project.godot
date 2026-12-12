@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="Knight Duelling"
-run/main_scene="uid://n2vtoh8pwufb"
+run/main_scene="res://Scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
+<<<<<<< HEAD
 EnemyManager="*uid://ptf4fqgp7eco"
+=======
+UIAudio="*res://Scenes/ui_audio.tscn"
+>>>>>>> main
 
 [display]
 

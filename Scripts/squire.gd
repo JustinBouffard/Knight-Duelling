@@ -30,6 +30,8 @@ extends CharacterBody3D
 
 @export var LOOT_COLLECT_DURATION := 1.2
 
+const MIN_LOOT_COLLECT_DURATION := 0.3
+
 
 enum SquireState {
 	FOLLOWING,
@@ -49,6 +51,7 @@ var run_state_timer := 0.0
 
 
 func _ready() -> void:
+	add_to_group("squire")
 
 	navigation_agent.path_desired_distance = 0.25
 	navigation_agent.target_desired_distance = 0.25
@@ -57,6 +60,19 @@ func _ready() -> void:
 
 	# Wait for navigation initialization.
 	await get_tree().physics_frame
+
+
+func can_upgrade_loot_speed() -> bool:
+	return LOOT_COLLECT_DURATION > MIN_LOOT_COLLECT_DURATION and not is_equal_approx(
+		LOOT_COLLECT_DURATION, MIN_LOOT_COLLECT_DURATION
+	)
+
+
+func upgrade_loot_speed(seconds: float) -> bool:
+	if seconds <= 0.0 or not can_upgrade_loot_speed():
+		return false
+	LOOT_COLLECT_DURATION = maxf(MIN_LOOT_COLLECT_DURATION, LOOT_COLLECT_DURATION - seconds)
+	return true
 
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://q4lbljliyuv3"]
+
+[ext_resource type="Script" uid="uid://cq3b3vck6dyke" path="res://Scripts/ui_audio.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://bgbgxjpsa1an4" path="res://SFX/aceeldon-click-button-578399.mp3" id="1_x8vgr"]
+
+[node name="ButtonClick" type="AudioStreamPlayer" unique_id=814469674]
+process_mode = 3
+stream = ExtResource("1_x8vgr")
+script = ExtResource("1")
