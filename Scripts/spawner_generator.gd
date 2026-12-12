@@ -4,6 +4,8 @@ extends Node3D
 var area_radius: float = 15000
 var spawner_count: int = 75
 const custom_seed = 76543125572
+# The walls are at +/-100; leave room for the enemy collision shape.
+const SPAWN_LIMIT := 98.0
 var max_spawners = 200
 var enemy_difficulty = 0
 var generated_spawner_attempts := 0
@@ -97,11 +99,9 @@ func generate_spawners(multiplier: float):
 			spawner.add_variant(variants[rng.randi_range(0, variants.size() - 1)])
 	
 func random_position_in_circle() -> Vector2:
-	var angle = rng.randf() * TAU
-	var distance = sqrt(rng.randf() * area_radius)
-	
-	
-	return Vector2(
-		cos(angle) * distance,
-		sin(angle) * distance
-	)
+	var position := Vector2(INF, INF)
+	while absf(position.x) > SPAWN_LIMIT or absf(position.y) > SPAWN_LIMIT:
+		var angle = rng.randf() * TAU
+		var distance = sqrt(rng.randf() * area_radius)
+		position = Vector2(cos(angle) * distance, sin(angle) * distance)
+	return position

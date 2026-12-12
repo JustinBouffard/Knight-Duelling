@@ -13,7 +13,7 @@ func _ready() -> void:
 	$Music.bus = &"Music"
 
 func _input(event: InputEvent) -> void:
-	if overlay.visible and event is InputEventKey and event.keycode == KEY_V:
+	if overlay.visible and event is InputEventKey and event.keycode == KEY_E:
 		get_viewport().set_input_as_handled()
 		return
 	if not pause_enabled or not event.is_action_pressed("ui_cancel") or event.is_echo():

@@ -19,7 +19,7 @@ signal died
 const MIN_FOV := 25.0
 const MAX_FOV := 150.0
 const HEAL_COST := 15
-const HEAL_FRACTION := 0.2
+const HEAL_FRACTION := 1.0 / 3.0
 const HEAL_COOLDOWN := 40.0
 
 const SHOP_UPGRADES := {
@@ -50,6 +50,8 @@ const SHOP_UPGRADES := {
 @onready var heal_button: Button = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList/HealRow/HealButton
 @onready var shop_close: Button = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Footer/Close
 @onready var heal_cooldown: Timer = $HealCooldown
+@onready var boundary_warning: Label = $CanvasLayer/BoundaryWarning
+@onready var boundary_warning_timer: Timer = $BoundaryWarningTimer
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var blood: CPUParticles3D = $Blood
 
@@ -120,7 +122,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0.0
 		if not is_on_floor():
 			velocity += get_gravity() * delta
-		move_and_slide()
+		_move_and_check_boundary()
 		animate(false)
 		return
 
@@ -187,9 +189,18 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0, stop_deceleration * delta)
 			velocity.z = move_toward(velocity.z, 0, stop_deceleration * delta)
 
-	move_and_slide()
+	_move_and_check_boundary()
 	
 	animate(is_running)
+
+func _move_and_check_boundary() -> void:
+	move_and_slide()
+	for index in get_slide_collision_count():
+		var collider := get_slide_collision(index).get_collider()
+		if collider is Node and collider.is_in_group("world_boundary"):
+			boundary_warning.show()
+			boundary_warning_timer.start()
+			break
 
 func _unhandled_input(event: InputEvent) -> void:
 	if shop_overlay.visible:
@@ -291,7 +302,7 @@ func _update_heal_button() -> void:
 	elif health >= max_health:
 		heal_button.text = "HEAL - HEALTH FULL"
 	else:
-		heal_button.text = "HEAL +20% HEALTH"
+		heal_button.text = "HEAL +1/3 HEALTH"
 	heal_button.disabled = (
 		health <= 0.0 or health >= max_health
 		or loot_collected < HEAL_COST or not heal_cooldown.is_stopped()

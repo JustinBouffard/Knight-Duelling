@@ -52,7 +52,8 @@ collision_mask = 3
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
-[node name="WorldWalls" type="StaticBody3D" parent="." unique_id=1324068374]
+[node name="WorldWalls" type="StaticBody3D" parent="." unique_id=1324068374 groups=["world_boundary"]]
+collision_layer = 3
 
 [node name="Wall1" type="CollisionShape3D" parent="WorldWalls" unique_id=1794332588]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -100, 0, 0)
