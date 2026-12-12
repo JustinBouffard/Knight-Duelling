@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal died
+
 @export var camera: Camera3D
 @export var player_model: Node3D
 @export var slash_hitbox: Area3D
@@ -39,16 +41,12 @@ const SHOP_UPGRADES := {
 @onready var health_bar: ProgressBar = $CanvasLayer/HealthBar
 @onready var money_label: Label = $CanvasLayer/MoneyLabel
 @onready var shop_toggle: Button = $CanvasLayer/ShopToggle
-@onready var shop_panel: PanelContainer = $CanvasLayer/ShopPanel
-@onready var shop_upgrade_list: VBoxContainer = $CanvasLayer/ShopPanel/ShopContent/ShopUpgradeList
+@onready var shop_overlay: Control = $CanvasLayer/ShopOverlay
+@onready var shop_balance: Label = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/ShopBalance
+@onready var shop_upgrade_list: VBoxContainer = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList
+@onready var shop_close: Button = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Footer/Close
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var blood: CPUParticles3D = $Blood
-
-var shop_button_normal_style: StyleBoxFlat
-var shop_button_hover_style: StyleBoxFlat
-var shop_button_pressed_style: StyleBoxFlat
-var shop_button_disabled_style: StyleBoxFlat
-var shop_button_purchased_style: StyleBoxFlat
 
 var input_enabled := true
 var input_enabled_before_shop := true
@@ -65,13 +63,17 @@ var upgrade_levels := {
 }
 var upgrade_buttons: Dictionary = {}
 var upgrade_price_labels: Dictionary = {}
+var upgrade_category_labels: Dictionary = {}
 
 func _ready() -> void:
+	$SlashSound.bus = &"SFX"
+	$HurtSound.bus = &"SFX"
+	$LootSound.bus = &"SFX"
 	slash_hitbox.monitoring = false
 	slash_hitbox.body_entered.connect(_on_slash_hit)
 	animation_tree.active = true
 	shop_toggle.pressed.connect(_toggle_shop)
-	_setup_shop_button_styles()
+	shop_close.pressed.connect(_toggle_shop)
 	_build_shop()
 	_update_shop_ui()
 	health = max_health
@@ -85,12 +87,27 @@ func handle_hit(damage: float) -> void:
 	health = maxf(health - damage, 0.0)
 	_update_health_bar()
 	blood.restart()
+	if health <= 0.0:
+		input_enabled = false
+		can_slash = false
+		is_slashing = false
+		velocity = Vector3.ZERO
+		slash_hitbox.set_deferred("monitoring", false)
+		died.emit()
+	elif $HurtSound.stream:
+		$HurtSound.play()
 
 func _update_health_bar() -> void:
 	health_bar.value = health
 
 func _physics_process(delta: float) -> void:
 	if not input_enabled:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		move_and_slide()
+		animate(false)
 		return
 
 	if not is_on_floor():
@@ -161,9 +178,7 @@ func _physics_process(delta: float) -> void:
 	animate(is_running)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
-		_toggle_shop()
-		get_viewport().set_input_as_handled()
+	if shop_overlay.visible:
 		return
 
 	if event is InputEventMouseButton:
@@ -174,20 +189,22 @@ func _unhandled_input(event: InputEvent) -> void:
 				camera.fov = clamp(camera.fov - 1, MIN_FOV, MAX_FOV)
 
 func slash() -> void:
+	if $SlashSound.stream:
+		$SlashSound.play()
 	can_slash = false
 	is_slashing = true
 	hit_bodies.clear()
 	slash_hitbox.set_deferred("monitoring", true)
 
-	await get_tree().create_timer(slash_duration).timeout
+	await get_tree().create_timer(slash_duration, false).timeout
 	slash_hitbox.set_deferred("monitoring", false)
 	is_slashing = false
 
-	await get_tree().create_timer(slash_cooldown).timeout
+	await get_tree().create_timer(slash_cooldown, false).timeout
 	can_slash = true
 
 func _on_slash_hit(body: Node3D) -> void:
-	if body == self or body in hit_bodies:
+	if health <= 0.0 or body == self or body in hit_bodies:
 		return
 	hit_bodies.append(body)
 	if body.has_method("take_damage"):
@@ -216,13 +233,22 @@ func set_input_enabled(value: bool) -> void:
 	input_enabled = value
 
 func _toggle_shop() -> void:
-	shop_panel.visible = not shop_panel.visible
-	if shop_panel.visible:
+	if health <= 0.0 or (not shop_overlay.visible and get_tree().paused):
+		return
+	shop_overlay.visible = not shop_overlay.visible
+	if shop_overlay.visible:
 		input_enabled_before_shop = input_enabled
 		input_enabled = false
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if is_slashing:
+			is_slashing = false
+			slash_hitbox.set_deferred("monitoring", false)
 		mouse_captured_before_shop = Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		camera_pivot.set("is_camera_captured", false)
+		shop_close.grab_focus()
+		get_tree().paused = true
 	else:
 		input_enabled = input_enabled_before_shop
 		Input.set_mouse_mode(
@@ -232,6 +258,7 @@ func _toggle_shop() -> void:
 		)
 		camera_pivot.set("is_camera_captured", mouse_captured_before_shop)
 		mouse_captured_before_shop = false
+		get_tree().paused = false
 
 	_update_shop_ui()
 
@@ -242,6 +269,7 @@ func _build_shop() -> void:
 		category_label.text = category
 		category_label.add_theme_font_size_override("font_size", 22)
 		shop_upgrade_list.add_child(category_label)
+		upgrade_category_labels[category] = category_label
 
 		var category_buttons: Array[Button] = []
 		var category_prices: Array[Label] = []
@@ -263,54 +291,26 @@ func _build_shop() -> void:
 			price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			price_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			price_label.add_theme_font_size_override("font_size", 20)
-			price_label.add_theme_color_override("font_color", Color(0.2, 1.0, 0.2, 1.0))
-			price_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
-			price_label.add_theme_constant_override("outline_size", 2)
 			row.add_child(price_label)
 			category_prices.append(price_label)
 
 		upgrade_buttons[category] = category_buttons
 		upgrade_price_labels[category] = category_prices
 
-func _setup_shop_button_styles() -> void:
-	shop_button_normal_style = _make_shop_button_style(Color(0.12, 0.18, 0.14, 1.0))
-	shop_button_hover_style = _make_shop_button_style(Color(0.1, 0.65, 0.2, 1.0))
-	shop_button_pressed_style = _make_shop_button_style(Color(0.06, 0.45, 0.14, 1.0))
-	shop_button_disabled_style = _make_shop_button_style(Color(0.18, 0.18, 0.18, 1.0))
-	shop_button_purchased_style = _make_shop_button_style(Color(0.65, 0.12, 0.12, 1.0))
-
-func _make_shop_button_style(color: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.corner_radius_top_left = 6
-	style.corner_radius_top_right = 6
-	style.corner_radius_bottom_left = 6
-	style.corner_radius_bottom_right = 6
-	style.content_margin_left = 12.0
-	style.content_margin_right = 12.0
-	style.content_margin_top = 6.0
-	style.content_margin_bottom = 6.0
-	return style
-
-func _style_shop_button(button: Button, purchased: bool) -> void:
-	if purchased:
-		button.add_theme_stylebox_override("normal", shop_button_purchased_style)
-		button.add_theme_stylebox_override("hover", shop_button_purchased_style)
-		button.add_theme_stylebox_override("pressed", shop_button_purchased_style)
-		button.add_theme_stylebox_override("disabled", shop_button_purchased_style)
-	else:
-		button.add_theme_stylebox_override("normal", shop_button_normal_style)
-		button.add_theme_stylebox_override("hover", shop_button_hover_style)
-		button.add_theme_stylebox_override("pressed", shop_button_pressed_style)
-		button.add_theme_stylebox_override("disabled", shop_button_disabled_style)
-
-	button.add_theme_color_override("font_color", Color.WHITE)
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_pressed_color", Color.WHITE)
-	button.add_theme_color_override("font_disabled_color", Color.WHITE)
-
 func _update_shop_ui() -> void:
-	var squire_available := not get_tree().get_nodes_in_group("squire").is_empty()
+	shop_balance.text = "YOUR GOLD: $%d" % loot_collected
+	var squires := get_tree().get_nodes_in_group("squire")
+	var squire_available := not squires.is_empty() and not squires[0].is_queued_for_deletion()
+	var squire_can_upgrade := (
+		squire_available
+		and bool(squires[0].call("can_upgrade_loot_speed"))
+	)
+	var squire_label: Label = upgrade_category_labels["Squire loot speed"]
+	squire_label.text = "Squire loot speed"
+	if not squire_available:
+		squire_label.text += " - SQUIRE REQUIRED"
+	elif not squire_can_upgrade:
+		squire_label.text += " - LIMIT REACHED"
 	for category_key in SHOP_UPGRADES:
 		var category := str(category_key)
 		var purchased_tier := int(upgrade_levels[category])
@@ -321,19 +321,20 @@ func _update_shop_ui() -> void:
 			var button: Button = category_buttons[tier_index]
 			var purchased := tier_index < purchased_tier
 			button.text = _get_upgrade_text(category, tier_index, upgrade)
-			if purchased:
-				button.text += " (PURCHASED)"
 			var price_label: Label = category_prices[tier_index]
-			price_label.text = "$%d" % int(upgrade["cost"])
+			price_label.text = "OWNED" if purchased else "$%d" % int(upgrade["cost"])
 
 			var can_buy := (
 				tier_index == purchased_tier
 				and loot_collected >= int(upgrade["cost"])
 			)
-			if category == "Squire loot speed" and not squire_available:
+			if category == "Squire loot speed" and not squire_can_upgrade:
 				can_buy = false
 			button.disabled = not can_buy
-			_style_shop_button(button, purchased)
+			if purchased:
+				button.add_theme_color_override("font_disabled_color", Color(0.8, 0.69, 0.49, 1.0))
+			else:
+				button.remove_theme_color_override("font_disabled_color")
 
 func _get_upgrade_text(category: String, tier_index: int, upgrade: Dictionary) -> String:
 	var effect := ""
@@ -370,10 +371,15 @@ func _purchase_upgrade(category: String, tier_index: int) -> void:
 			RUN_SPEED += float(upgrade["run"])
 		"Squire loot speed":
 			var squires := get_tree().get_nodes_in_group("squire")
-			if squires.is_empty():
+			if squires.is_empty() or squires[0].is_queued_for_deletion():
 				_update_shop_ui()
 				return
-			squires[0].call("upgrade_loot_speed", float(upgrade["seconds"]))
+			if not squires[0].has_method("upgrade_loot_speed"):
+				push_error("Squire cannot upgrade loot speed.")
+				return
+			if not bool(squires[0].call("upgrade_loot_speed", float(upgrade["seconds"]))):
+				_update_shop_ui()
+				return
 
 	loot_collected -= cost
 	upgrade_levels[category] = tier_index + 1
@@ -386,4 +392,6 @@ func _update_money_counter() -> void:
 func add_loot(value: int) -> void:
 	loot_collected += value
 	_update_money_counter()
+	if value > 0 and $LootSound.stream:
+		$LootSound.play()
 	print("Total loot: ", loot_collected)

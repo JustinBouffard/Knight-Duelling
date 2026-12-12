@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://cfplbh6eh3ufj" path="res://Scripts/enemy_knight.gd" id="1_qq2mn"]
 [ext_resource type="Material" uid="uid://cfqg7fplsille" path="res://Assets/EnemyKnight/material_1.tres" id="2_varo7"]
 [ext_resource type="Script" uid="uid://bj008ddl2tmlt" path="res://Scripts/EnemyStates/enemy_state_machine.gd" id="2_wsjdf"]
+[ext_resource type="AudioStream" uid="uid://bwhg7cjw3hifr" path="res://SFX/666herohero-slash-21834.mp3" id="2_x7e8p"]
 [ext_resource type="Script" uid="uid://b0yuch3vvqvbq" path="res://Scripts/EnemyStates/idle_state.gd" id="3_61ra6"]
 [ext_resource type="PackedScene" uid="uid://b825aa315n7ad" path="res://Scenes/enemy_sword.tscn" id="3_qq2mn"]
+[ext_resource type="AudioStream" uid="uid://bbrihxhwjntlb" path="res://SFX/universfield-male-scream-121085.mp3" id="4_kogip"]
 [ext_resource type="Script" uid="uid://i7c65hihux15" path="res://Scripts/EnemyStates/chasing_state.gd" id="4_varo7"]
 [ext_resource type="Script" uid="uid://ck15vh6lppwki" path="res://Scripts/EnemyStates/attacking_state.gd" id="5_qq2mn"]
 [ext_resource type="Script" uid="uid://c06oot2q53gsj" path="res://Scripts/EnemyStates/dead_state.gd" id="6_eb1p7"]
 [ext_resource type="Script" uid="uid://bj8wldhr7iar0" path="res://Scripts/EnemyStates/looted_state.gd" id="7_ppxs7"]
+[ext_resource type="Theme" uid="uid://dlsday2n3v7ng" path="res://Assets/UI/menu_theme.tres" id="8_hud_theme"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yh4yq"]
 radius = 1.1459961
@@ -3030,6 +3033,17 @@ height = 2.0
 script = ExtResource("1_qq2mn")
 movement_speed = 5.5
 
+[node name="AttackSound" type="AudioStreamPlayer3D" parent="." unique_id=808413493]
+stream = ExtResource("2_x7e8p")
+bus = &"SFX"
+
+[node name="HurtSound" type="AudioStreamPlayer3D" parent="." unique_id=1846821530]
+bus = &"SFX"
+
+[node name="DeathSound" type="AudioStreamPlayer3D" parent="." unique_id=2123816641]
+stream = ExtResource("4_kogip")
+bus = &"SFX"
+
 [node name="HealthBarViewport" type="SubViewport" parent="." unique_id=1433763840]
 transparent_bg = true
 size = Vector2i(200, 28)
@@ -3039,12 +3053,12 @@ offset_left = 3.0
 offset_top = 3.0
 offset_right = 197.0
 offset_bottom = 25.0
+theme = ExtResource("8_hud_theme")
 value = 100.0
 show_percentage = false
 
 [node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1823773395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
-modulate = Color(0, 1, 0, 1)
 pixel_size = 0.025
 billboard = 1
 
@@ -3063,8 +3077,8 @@ bones/0/name = "mixamorigHips"
 bones/0/parent = -1
 bones/0/rest = Transform3D(0.94101954, -0.33554, 0.043534067, -0.15803188, -0.32209373, 0.93342465, -0.29917926, -0.8852506, -0.35612246, -28.892332, 18.913862, -110.15364)
 bones/0/enabled = true
-bones/0/position = Vector3(-11.409798, 114.958275, -3.1840897)
-bones/0/rotation = Quaternion(-0.01504575, 0.010174938, 0.010952786, 0.9997751)
+bones/0/position = Vector3(-13.506388, 114.54757, -1.1611862)
+bones/0/rotation = Quaternion(-0.01846555, 0.01829984, 0.021692706, 0.9994266)
 bones/0/scale = Vector3(1, 1, 1)
 bones/0/bone_meta/extras = {
 "transformData": {
@@ -3097,7 +3111,7 @@ bones/3/parent = 0
 bones/3/rest = Transform3D(0.9990485, 0.004671242, -0.043363303, -0.008695378, 0.99562055, -0.09308147, 0.042738587, 0.09336995, 0.9947138, 2.2829601e-05, 13.214775, -2.8248515e-12)
 bones/3/enabled = true
 bones/3/position = Vector3(2.2829601e-05, 13.214775, -2.8248515e-12)
-bones/3/rotation = Quaternion(0.008250359, -0.0034094658, 0.0017910744, 0.9999586)
+bones/3/rotation = Quaternion(0.0070608184, -0.0043199635, 0.0035558771, 0.9999594)
 bones/3/scale = Vector3(1, 1, 1)
 bones/3/bone_meta/extras = {
 "transformData": {
@@ -3131,7 +3145,7 @@ bones/6/parent = 3
 bones/6/rest = Transform3D(0.9981659, -0.0072272946, -0.06010534, -0.0040807338, 0.9825574, -0.18591495, 0.060400605, 0.18581924, 0.98072577, -7.35384e-14, 9.224231, 5.9952043e-15)
 bones/6/enabled = true
 bones/6/position = Vector3(-7.35384e-14, 9.224231, 5.9952043e-15)
-bones/6/rotation = Quaternion(0.008429784, -0.024157578, 0.009219412, 0.99963015)
+bones/6/rotation = Quaternion(0.005606577, -0.03120128, 0.014467946, 0.99939275)
 bones/6/scale = Vector3(1, 1, 1)
 bones/6/bone_meta/extras = {
 "transformData": {
@@ -3165,7 +3179,7 @@ bones/9/parent = 6
 bones/9/rest = Transform3D(0.9981699, -0.00709966, -0.060053688, -0.004198078, 0.98255277, -0.18593672, 0.060326006, 0.18584853, 0.98072475, -1.8631902e-12, 11.062989, 2.80661e-08)
 bones/9/enabled = true
 bones/9/position = Vector3(-1.8631902e-12, 11.062989, 2.80661e-08)
-bones/9/rotation = Quaternion(0.008109133, -0.024155268, 0.009638733, 0.99962896)
+bones/9/rotation = Quaternion(0.004982438, -0.030967617, 0.014691953, 0.9994001)
 bones/9/scale = Vector3(1, 1, 0.99999994)
 bones/9/bone_meta/extras = {
 "transformData": {
@@ -3198,7 +3212,7 @@ bones/12/parent = 9
 bones/12/rest = Transform3D(0.9643484, -0.062404126, 0.25717306, 0.122378424, 0.96680665, -0.22429527, -0.23463969, 0.24777122, 0.9399753, -0.005980502, 23.723541, -1.4461801)
 bones/12/enabled = true
 bones/12/position = Vector3(-0.005980502, 23.723541, -1.4461801)
-bones/12/rotation = Quaternion(-0.008918559, 0.011238815, -0.01714804, 0.99975)
+bones/12/rotation = Quaternion(-0.017614085, 0.014424339, -0.024799982, 0.9994332)
 bones/12/scale = Vector3(1, 0.99999994, 1)
 bones/12/bone_meta/extras = {
 "transformData": {
@@ -3230,7 +3244,7 @@ bones/15/parent = 12
 bones/15/rest = Transform3D(0.8969704, 0.28186104, 0.34058538, -0.262181, 0.9594486, -0.103535116, -0.3559567, 0.0035728998, 0.9344956, -6.938894e-18, 10.037064, 3.5295312)
 bones/15/enabled = true
 bones/15/position = Vector3(-6.938894e-18, 10.037064, 3.5295312)
-bones/15/rotation = Quaternion(0.0641654, -0.018175174, 0.026476214, 0.9974224)
+bones/15/rotation = Quaternion(0.04983638, -0.015858231, 0.019988341, 0.99843144)
 bones/15/scale = Vector3(0.99999994, 1, 1)
 bones/15/bone_meta/extras = {
 "transformData": {
@@ -3271,7 +3285,7 @@ bones/18/bone_meta/extras = {
 "parentMatrixWorld": {
 "elements": [0.8969704280330958, -0.2621810177383018, -0.3559566890020684, 0.0, 0.2818610282156414, 0.9594485889483936, 0.00357290528952619, 0.0, 0.3405853949904904, -0.10353510910167046, 0.9344956230184118, 0.0, -6.9388939039072245e-18, 10.037063342030365, 3.5295312794018203, 1.0]
 },
-"rotation": [7.583033279093535e-22, -7.765026077791789e-19, -9.318031247066983e-18],
+"rotation": [7.5830332790935345e-22, -7.765026077791789e-19, -9.318031247066983e-18],
 "scale": [0.9999999999999998, 1.0, 1.0],
 "translation": [-2.039734248865388e-08, 17.783020393535566, 3.803559201554653]
 }
@@ -3328,7 +3342,7 @@ bones/24/parent = 9
 bones/24/rest = Transform3D(0.1205619, 0.8721044, -0.47423512, 0.011867672, -0.47895193, -0.8777611, -0.99263495, 0.10019657, -0.0680933, 11.304902, 19.886017, -3.9660068)
 bones/24/enabled = true
 bones/24/position = Vector3(11.304902, 19.886017, -3.9660068)
-bones/24/rotation = Quaternion(0.5649514, 0.40024716, -0.6265323, 0.35789594)
+bones/24/rotation = Quaternion(0.5710278, 0.37576145, -0.656578, 0.31880397)
 bones/24/scale = Vector3(1, 1.0000002, 1.0000001)
 bones/24/bone_meta/extras = {
 "transformData": {
@@ -3362,7 +3376,7 @@ bones/27/parent = 24
 bones/27/rest = Transform3D(0.8999098, 0.2897515, -0.32589334, -0.2624679, 0.9567009, 0.12583292, 0.3482427, -0.02770173, 0.936995, -1.7763568e-15, 12.686767, 1.9895197e-13)
 bones/27/enabled = true
 bones/27/position = Vector3(-1.7763568e-15, 12.686767, 1.9895197e-13)
-bones/27/rotation = Quaternion(0.39901504, 0.15015876, 0.10097298, 0.8989126)
+bones/27/rotation = Quaternion(0.35468015, 0.19353281, 0.14612356, 0.9029923)
 bones/27/scale = Vector3(1, 1, 1)
 bones/27/bone_meta/extras = {
 "transformData": {
@@ -3396,7 +3410,7 @@ bones/30/parent = 27
 bones/30/rest = Transform3D(0.8679715, -0.4955444, 0.03257663, 0.47453722, 0.8082588, -0.34861463, 0.14642368, 0.3180464, 0.93669987, -5.595524e-14, 30.73665, -5.684342e-14)
 bones/30/enabled = true
 bones/30/position = Vector3(-5.595524e-14, 30.73665, -5.684342e-14)
-bones/30/rotation = Quaternion(-8.009376e-08, -6.1554616e-08, 0.25761408, 0.9662479)
+bones/30/rotation = Quaternion(1.8626454e-07, -7.6011936e-08, 0.25971386, 0.9656856)
 bones/30/scale = Vector3(1, 1, 1)
 bones/30/bone_meta/extras = {
 "transformData": {
@@ -3430,7 +3444,7 @@ bones/33/parent = 30
 bones/33/rest = Transform3D(0.94837886, -0.04679875, -0.31366768, 0.19635576, 0.8633269, 0.46487746, 0.24904206, -0.5024704, 0.82795024, -1.687539e-14, 26.713127, 3.075229e-11)
 bones/33/enabled = true
 bones/33/position = Vector3(-1.687539e-14, 26.713127, 3.075229e-11)
-bones/33/rotation = Quaternion(0.092723764, 0.07188215, -0.11684177, 0.98619646)
+bones/33/rotation = Quaternion(0.11725116, 0.04988313, -0.11930419, 0.98464733)
 bones/33/scale = Vector3(1, 1, 1)
 bones/33/bone_meta/extras = {
 "transformData": {
@@ -3462,7 +3476,7 @@ bones/36/parent = 33
 bones/36/rest = Transform3D(0.9778507, 0.013420269, -0.20887306, -0.14414231, 0.7667568, -0.6255453, 0.15175986, 0.64179736, 0.7517081, 6.5183663, 11.479265, 0.31613803)
 bones/36/enabled = true
 bones/36/position = Vector3(6.5183663, 11.479265, 0.31613803)
-bones/36/rotation = Quaternion(0.37284422, 0.0052932147, -0.058092084, 0.9260586)
+bones/36/rotation = Quaternion(0.33242118, 0.008019758, -0.06263325, 0.9410148)
 bones/36/scale = Vector3(1, 0.99999994, 0.99999994)
 bones/36/bone_meta/extras = {
 "transformData": {
@@ -3496,7 +3510,7 @@ bones/39/parent = 36
 bones/39/rest = Transform3D(0.99999964, -0.0008199329, 0.00030767365, 0.00080081343, 0.71393037, -0.70021623, 0.00035447272, 0.70021623, 0.7139308, 4.3520565e-10, 2.4747467, -3.6948222e-13)
 bones/39/enabled = true
 bones/39/position = Vector3(4.3520565e-10, 2.4747467, -3.6948222e-13)
-bones/39/rotation = Quaternion(0.15790842, 0.0055160816, 0.016419778, 0.9873019)
+bones/39/rotation = Quaternion(0.11806543, 0.004083567, 0.021424487, 0.9927663)
 bones/39/scale = Vector3(1, 1, 1)
 bones/39/bone_meta/extras = {
 "transformData": {
@@ -3574,7 +3588,7 @@ bones/45/bone_meta/extras = {
 "elements": [0.9999997620930916, 0.00061006430875025, -0.00032192435306948, 0.0, -0.00040597207294792, 0.8978258721877158, 0.44035046719190857, 0.0, 0.00055767412159476, -0.4403502317371882, 0.8978259062578161, 0.0, 3.6467717734467437e-10, 2.0737838745117614, -3.1263880373444413e-13, 1.0]
 },
 "preRotation": [2.5782212253407264e-10, -5.4277911435428575e-15, 6.361109362927037e-15],
-"rotation": [-4.834586074230245e-10, 5.3282669404735625e-15, -6.361109362951013e-15],
+"rotation": [-4.834586074230245e-10, 5.3282669404735625e-15, -6.3611093629510125e-15],
 "scale": [0.9999999999999996, 1.0, 1.0],
 "translation": [5.45611555935465e-10, 2.978912353515639, -2.9871216611354605e-11]
 }
@@ -3598,7 +3612,7 @@ bones/48/parent = 33
 bones/48/rest = Transform3D(0.99952173, -0.030835893, -0.0023371999, 0.029212777, 0.96629584, -0.2557713, 0.010145363, 0.2555807, 0.96673447, -3.4024193, 12.111584, 0.31587824)
 bones/48/enabled = true
 bones/48/position = Vector3(-3.4024193, 12.111584, 0.31587824)
-bones/48/rotation = Quaternion(0.20540866, -0.0025542038, -0.0125350505, 0.97859275)
+bones/48/rotation = Quaternion(0.19484049, -0.0018056837, -0.014375149, 0.98072803)
 bones/48/scale = Vector3(1, 1, 1)
 bones/48/bone_meta/extras = {
 "transformData": {
@@ -3632,7 +3646,7 @@ bones/51/parent = 48
 bones/51/rest = Transform3D(0.9970529, -0.07182984, 0.026943795, 0.07671696, 0.933335, -0.350714, 4.414376e-05, 0.35174748, 0.93609494, 7.9315976e-10, 4.5091248, -2.5579538e-13)
 bones/51/enabled = true
 bones/51/position = Vector3(7.9315976e-10, 4.5091248, -2.5579538e-13)
-bones/51/rotation = Quaternion(0.2513218, 1.02445545e-08, -0.030332213, 0.96742827)
+bones/51/rotation = Quaternion(0.23037301, -8.381903e-09, -0.027803928, 0.9727051)
 bones/51/scale = Vector3(1, 1, 1)
 bones/51/bone_meta/extras = {
 "transformData": {
@@ -3666,7 +3680,7 @@ bones/54/parent = 51
 bones/54/rest = Transform3D(0.9994026, 0.023805555, 0.025054792, -0.01199951, 0.9188601, -0.39440095, -0.03241078, 0.3938647, 0.91859686, 5.113825e-10, 2.9071884, -8.526513e-14)
 bones/54/enabled = true
 bones/54/position = Vector3(5.113825e-10, 2.9071884, -8.526513e-14)
-bones/54/rotation = Quaternion(0.10048758, 1.2846436e-07, -0.012128012, 0.9948644)
+bones/54/rotation = Quaternion(0.09428806, 5.5006232e-08, -0.01137973, 0.99547994)
 bones/54/scale = Vector3(1, 0.99999994, 1)
 bones/54/bone_meta/extras = {
 "transformData": {
@@ -3734,7 +3748,7 @@ bones/60/parent = 33
 bones/60/rest = Transform3D(0.99461985, 0.0030377991, -0.10354769, -0.043128725, 0.9209649, -0.38725132, 0.094187394, 0.38963374, 0.916141, -1.41276405e-05, 13.093845, -2.5080739e-05)
 bones/60/enabled = true
 bones/60/position = Vector3(-1.41276405e-05, 13.093845, -2.5080739e-05)
-bones/60/rotation = Quaternion(0.25220338, -0.0026987793, -0.020046173, 0.96746284)
+bones/60/rotation = Quaternion(0.24415235, -0.0013292572, -0.024181677, 0.9694345)
 bones/60/scale = Vector3(1, 1, 1)
 bones/60/bone_meta/extras = {
 "transformData": {
@@ -3768,7 +3782,7 @@ bones/63/parent = 60
 bones/63/rest = Transform3D(0.99639124, -0.06733973, 0.051670745, 0.08487791, 0.78692037, -0.61118907, 0.00049654953, 0.61336917, 0.7897962, 6.3635675e-10, 3.620224, 5.684342e-14)
 bones/63/enabled = true
 bones/63/position = Vector3(6.3635675e-10, 3.620224, 5.684342e-14)
-bones/63/rotation = Quaternion(0.16101186, 2.2351756e-08, -0.019432643, 0.9867612)
+bones/63/rotation = Quaternion(0.1336782, -3.539026e-08, -0.016133703, 0.99089354)
 bones/63/scale = Vector3(0.99999994, 1, 0.99999994)
 bones/63/bone_meta/extras = {
 "transformData": {
@@ -3802,7 +3816,7 @@ bones/66/parent = 63
 bones/66/rest = Transform3D(0.9995693, 0.019617058, 0.021827335, -0.01041154, 0.9324243, -0.36121532, -0.02743832, 0.36083245, 0.93222696, 4.9853366e-10, 2.8325195, -9.80549e-12)
 bones/66/enabled = true
 bones/66/position = Vector3(4.9853366e-10, 2.8325195, -9.80549e-12)
-bones/66/rotation = Quaternion(0.12152377, -5.7159937e-08, -0.014666699, 0.99248016)
+bones/66/rotation = Quaternion(0.12626809, 2.8987422e-08, -0.0152393505, 0.99187917)
 bones/66/scale = Vector3(1, 1, 1)
 bones/66/bone_meta/extras = {
 "transformData": {
@@ -3870,7 +3884,7 @@ bones/72/parent = 33
 bones/72/rest = Transform3D(0.58388174, -0.8095862, -0.060435113, 0.750985, 0.5668945, -0.33860332, 0.30838892, 0.15231842, 0.93898636, -2.6043584, 4.3448772, 2.566829)
 bones/72/enabled = true
 bones/72/position = Vector3(-2.6043584, 4.3448772, 2.566829)
-bones/72/rotation = Quaternion(0.15127547, -0.038806565, 0.1583825, 0.9749487)
+bones/72/rotation = Quaternion(0.15238267, -0.038656853, 0.15867554, 0.9747345)
 bones/72/scale = Vector3(1, 1, 1)
 bones/72/bone_meta/extras = {
 "transformData": {
@@ -3903,7 +3917,7 @@ bones/75/parent = 72
 bones/75/rest = Transform3D(0.89355314, 0.3957425, 0.21201585, -0.3981927, 0.9167116, -0.032900367, -0.20737746, -0.055024944, 0.9767123, -1.0095604e-08, 4.523154, -1.4708604e-08)
 bones/75/enabled = true
 bones/75/position = Vector3(-1.0095604e-08, 4.523154, -1.4708604e-08)
-bones/75/rotation = Quaternion(0.015439566, 0.018334527, -0.1318548, 0.99097925)
+bones/75/rotation = Quaternion(0.016232537, 0.02056185, -0.1343406, 0.99058896)
 bones/75/scale = Vector3(1, 1, 1)
 bones/75/bone_meta/extras = {
 "transformData": {
@@ -3937,7 +3951,7 @@ bones/78/parent = 75
 bones/78/rest = Transform3D(0.9461917, -0.05901444, 0.31818005, 0.048878647, 0.9980133, 0.03975304, -0.31989393, -0.022061784, 0.9471965, -8.116537e-09, 3.6364133, -1.1824767e-08)
 bones/78/enabled = true
 bones/78/position = Vector3(-8.116537e-09, 3.6364133, -1.1824767e-08)
-bones/78/rotation = Quaternion(-0.023073958, 0.00029383056, -0.018552681, 0.9995616)
+bones/78/rotation = Quaternion(-0.023250721, 0.00031932566, -0.018942742, 0.99955016)
 bones/78/scale = Vector3(1, 1, 1)
 bones/78/bone_meta/extras = {
 "transformData": {
@@ -4004,7 +4018,7 @@ bones/84/parent = 33
 bones/84/rest = Transform3D(0.9946388, 0.011420958, -0.1027776, -0.06885248, 0.81468993, -0.5757948, 0.07715575, 0.57978433, 0.81110865, 3.5231082, 12.918796, -0.015878856)
 bones/84/enabled = true
 bones/84/position = Vector3(3.5231082, 12.918796, -0.015878856)
-bones/84/rotation = Quaternion(0.29422244, -0.0072609927, -0.011696063, 0.95563793)
+bones/84/rotation = Quaternion(0.2900253, -0.004973561, -0.018482637, 0.9568276)
 bones/84/scale = Vector3(1, 1, 1)
 bones/84/bone_meta/extras = {
 "transformData": {
@@ -4038,7 +4052,7 @@ bones/87/parent = 84
 bones/87/rest = Transform3D(0.9997598, -0.020350775, -0.008134387, 0.011498531, 0.80303574, -0.59581995, 0.018657602, 0.5955833, 0.80307686, 5.161347e-10, 2.9360352, 5.684342e-14)
 bones/87/enabled = true
 bones/87/position = Vector3(5.161347e-10, 2.9360352, 5.684342e-14)
-bones/87/rotation = Quaternion(0.123634934, -2.5611376e-08, -0.014921626, 0.99221563)
+bones/87/rotation = Quaternion(0.108468026, 3.2596337e-09, -0.013091066, 0.9940138)
 bones/87/scale = Vector3(0.99999994, 1, 1)
 bones/87/bone_meta/extras = {
 "transformData": {
@@ -4072,7 +4086,7 @@ bones/90/parent = 87
 bones/90/rest = Transform3D(0.9997757, 0.019247122, -0.008837373, -0.021160752, 0.9251214, -0.37908116, 0.00087942183, 0.37918314, 0.9253212, 6.067591e-10, 3.4355545, -1.5916157e-12)
 bones/90/enabled = true
 bones/90/position = Vector3(6.067591e-10, 3.4355545, -1.5916157e-12)
-bones/90/rotation = Quaternion(0.093145214, -8.963983e-09, -0.0112418, 0.9955891)
+bones/90/rotation = Quaternion(0.0955459, -9.010548e-08, -0.011531482, 0.9953583)
 bones/90/scale = Vector3(1, 1, 1)
 bones/90/bone_meta/extras = {
 "transformData": {
@@ -4082,7 +4096,7 @@ bones/90/bone_meta/extras = {
 "elements": [0.9997598100175435, 0.01149852991779172, 0.01865760162525062, 0.0, -0.02035077466781395, 0.8030356960315524, 0.5955833519864899, 0.0, -0.00813438744447101, -0.595819995470757, 0.8030768188843995, 0.0, 5.161347e-10, 2.9360351562502274, 5.684341886080804e-14, 1.0]
 },
 "preRotation": [0.00078910592150239, 3.1500609437622316e-07, 0.00129980811134325],
-"rotation": [-5.97229994855652e-13, -7.313894842900943e-19, -5.310501334349979e-14],
+"rotation": [-5.97229994855652e-13, -7.313894842900942e-19, -5.3105013343499796e-14],
 "scale": [1.0, 0.9999999999999998, 1.0],
 "translation": [6.067591e-10, 3.4355545043944744, -1.5916157e-12]
 }
@@ -4139,7 +4153,7 @@ bones/96/parent = 9
 bones/96/rest = Transform3D(0.018614054, -0.88019073, 0.47425508, -0.016911983, -0.47454667, -0.88006794, 0.99968374, 0.008361071, -0.023719072, -11.278644, 19.886017, -3.9660068)
 bones/96/enabled = true
 bones/96/position = Vector3(-11.278644, 19.886017, -3.9660068)
-bones/96/rotation = Quaternion(0.5962304, -0.39679596, 0.5806544, 0.3871728)
+bones/96/rotation = Quaternion(0.5943817, -0.3980966, 0.58095884, 0.38822222)
 bones/96/scale = Vector3(1, 1, 1)
 bones/96/bone_meta/extras = {
 "transformData": {
@@ -4149,7 +4163,7 @@ bones/96/bone_meta/extras = {
 "elements": [0.9981698996007524, -0.00419807900971259, 0.06032601220114735, 0.0, -0.00709966110783548, 0.9825527513730042, 0.1858485576659413, 0.0, -0.06005369620280384, -0.18593673038693845, 0.9807247762521129, 0.0, -1.8631902e-12, 11.062989234924771, 2.806609966654605e-08, 1.0]
 },
 "preRotation": [-90.0, -88.77927998390768, -153.0516697007939],
-"rotation": [-4.7708320221952755e-14, -1.9083328088781104e-14, -6.361109362927026e-15],
+"rotation": [-4.770832022195275e-14, -1.9083328088781104e-14, -6.361109362927026e-15],
 "scale": [1.0, 1.0000000000000002, 1.0000000000000002],
 "translation": [-11.278643550389951, 19.886016993852536, -3.966006649257797]
 }
@@ -4173,7 +4187,7 @@ bones/99/parent = 96
 bones/99/rest = Transform3D(0.86791974, 0.49614745, 0.023516688, -0.35702154, 0.6560607, -0.6649211, -0.34532726, 0.5687022, 0.7465433, 1.7763568e-15, 12.686764, -8.526513e-14)
 bones/99/enabled = true
 bones/99/position = Vector3(1.7763568e-15, 12.686764, -8.526513e-14)
-bones/99/rotation = Quaternion(0.38657233, -0.15906975, -0.15114033, 0.8957763)
+bones/99/rotation = Quaternion(0.38235992, -0.16147295, -0.16131018, 0.8953806)
 bones/99/scale = Vector3(1, 1, 1)
 bones/99/bone_meta/extras = {
 "transformData": {
@@ -4207,7 +4221,7 @@ bones/102/parent = 99
 bones/102/rest = Transform3D(0.595495, 0.636468, -0.49019825, -0.553502, -0.11719489, -0.8245611, -0.58225536, 0.7623477, 0.2824973, 2.220446e-14, 30.73665, -2.842171e-14)
 bones/102/enabled = true
 bones/102/position = Vector3(2.220446e-14, 30.73665, -2.842171e-14)
-bones/102/rotation = Quaternion(-9.685755e-08, 1.4901161e-08, -0.22913131, 0.9733955)
+bones/102/rotation = Quaternion(1.8626469e-07, 7.450588e-08, -0.22286302, 0.9748498)
 bones/102/scale = Vector3(1, 1, 1)
 bones/102/bone_meta/extras = {
 "transformData": {
@@ -4241,7 +4255,7 @@ bones/105/parent = 102
 bones/105/rest = Transform3D(0.81172204, -0.35875797, -0.46086872, 0.20442235, 0.9137056, -0.35121727, 0.5471003, 0.19087894, 0.8150132, 2.6645353e-15, 26.71313, 5.684342e-13)
 bones/105/enabled = true
 bones/105/position = Vector3(2.6645353e-15, 26.71313, 5.684342e-13)
-bones/105/rotation = Quaternion(-0.0006273431, 0.013922441, 0.12922141, 0.99151784)
+bones/105/rotation = Quaternion(0.009837315, 0.0018894785, 0.13406004, 0.9909227)
 bones/105/scale = Vector3(0.99999994, 0.99999994, 1)
 bones/105/bone_meta/extras = {
 "transformData": {
@@ -4273,7 +4287,7 @@ bones/108/parent = 105
 bones/108/rest = Transform3D(0.9767226, -0.09561393, -0.192018, -0.103294566, 0.5748917, -0.81168336, 0.18799777, 0.81262386, 0.55163336, 2.712238, 6.7999997, 2.7897797)
 bones/108/enabled = true
 bones/108/position = Vector3(2.712238, 6.7999997, 2.7897797)
-bones/108/rotation = Quaternion(0.18444449, -0.08591877, -0.055040948, 0.977532)
+bones/108/rotation = Quaternion(0.18350205, -0.09002622, -0.051243577, 0.97754616)
 bones/108/scale = Vector3(1, 1, 1)
 bones/108/bone_meta/extras = {
 "transformData": {
@@ -4307,7 +4321,7 @@ bones/111/parent = 108
 bones/111/rest = Transform3D(0.9511474, 0.056250695, -0.3035698, 0.004131554, 0.98085517, 0.19469492, 0.30870974, -0.18643777, 0.93270534, 3.5527137e-14, 4.5231586, -2.2737368e-13)
 bones/111/enabled = true
 bones/111/position = Vector3(3.5527137e-14, 4.5231586, -2.2737368e-13)
-bones/111/rotation = Quaternion(0.027529038, -0.053523097, 0.023955263, 0.9978996)
+bones/111/rotation = Quaternion(0.025855258, -0.049169622, 0.01792749, 0.99829483)
 bones/111/scale = Vector3(1, 1, 1)
 bones/111/bone_meta/extras = {
 "transformData": {
@@ -4341,7 +4355,7 @@ bones/114/parent = 111
 bones/114/rest = Transform3D(0.9271188, -0.29626918, 0.22951119, 0.22658773, 0.9309308, 0.28640157, -0.29851097, -0.21352385, 0.9302144, -7.1054274e-15, 3.6364188, -8.526513e-14)
 bones/114/enabled = true
 bones/114/position = Vector3(-7.1054274e-15, 3.6364188, -8.526513e-14)
-bones/114/rotation = Quaternion(-0.030218212, -0.0011242146, -0.00013019334, 0.9995428)
+bones/114/rotation = Quaternion(-0.030910613, -0.0012361911, -0.0046943626, 0.9995104)
 bones/114/scale = Vector3(1, 1, 1)
 bones/114/bone_meta/extras = {
 "transformData": {
@@ -4408,7 +4422,7 @@ bones/120/parent = 105
 bones/120/rest = Transform3D(0.99859643, -0.024242666, 0.04709045, 0.052949946, 0.47764975, -0.8769533, -0.001233058, 0.87821585, 0.47826296, 3.5264268, 14.49748, 1.2489777)
 bones/120/enabled = true
 bones/120/position = Vector3(3.5264268, 14.49748, 1.2489777)
-bones/120/rotation = Quaternion(0.07374131, -0.0021962712, 0.03735735, 0.9965751)
+bones/120/rotation = Quaternion(0.082795545, -0.0028052893, 0.0423105, 0.99566406)
 bones/120/scale = Vector3(1, 1, 1)
 bones/120/bone_meta/extras = {
 "transformData": {
@@ -4442,7 +4456,7 @@ bones/123/parent = 120
 bones/123/rest = Transform3D(0.9970593, 0.030320952, -0.070380345, -0.07663381, 0.3958332, -0.9151193, 0.000111587346, 0.91782176, 0.3969928, 2.220446e-15, 4.5091248, -3.3537617e-12)
 bones/123/enabled = true
 bones/123/position = Vector3(2.220446e-15, 4.5091248, -3.3537617e-12)
-bones/123/rotation = Quaternion(0.33556074, 4.2095792e-07, 0.040893916, 0.9411306)
+bones/123/rotation = Quaternion(0.30166033, 2.9429833e-07, 0.036762554, 0.95270646)
 bones/123/scale = Vector3(0.99999994, 1, 0.99999994)
 bones/123/bone_meta/extras = {
 "transformData": {
@@ -4476,7 +4490,7 @@ bones/126/parent = 123
 bones/126/rest = Transform3D(0.99941105, -0.032647103, -0.0105711715, 0.0074907513, 0.50817543, -0.861221, 0.033488378, 0.8606346, 0.5081207, 8.881784e-16, 2.9071884, 5.2185953e-09)
 bones/126/enabled = true
 bones/126/position = Vector3(8.881784e-16, 2.9071884, 5.2185953e-09)
-bones/126/rotation = Quaternion(0.08317022, 1.3166574e-07, 0.010135704, 0.9964839)
+bones/126/rotation = Quaternion(0.077538915, 1.208391e-07, 0.009449424, 0.9969446)
 bones/126/scale = Vector3(1, 1, 1)
 bones/126/bone_meta/extras = {
 "transformData": {
@@ -4520,7 +4534,7 @@ bones/129/bone_meta/extras = {
 "elements": [0.999411035131004, 0.00749075168349944, 0.03348837966408813, 0.0, -0.03264710246059166, 0.5081753520604022, 0.8606346732701695, 0.0, -0.01057116995595053, -0.8612210882074008, 0.5081206059344822, 0.0, 8.881784e-16, 2.907188415527344, 5.2185953e-09, 1.0]
 },
 "preRotation": [-2.9689841825743265e-10, 7.033914043932813e-15, -1.9412565194479477e-19],
-"rotation": [5.154012294510482e-10, -1.647604109928147e-14, 3.882512185131345e-19],
+"rotation": [5.154012294510482e-10, -1.647604109928147e-14, 3.8825121851313447e-19],
 "scale": [1.0000000000000002, 1.0, 1.0],
 "translation": [5.6279426e-12, 2.981697082519659, 5.350131e-09]
 }
@@ -4544,7 +4558,7 @@ bones/132/parent = 105
 bones/132/rest = Transform3D(0.99976534, 0.019257672, 0.00991787, 0.0020853588, 0.37016308, -0.92896444, -0.021560922, 0.92876714, 0.37003607, 2.3425659e-05, 15.099693, -4.5776367e-05)
 bones/132/enabled = true
 bones/132/position = Vector3(2.3425659e-05, 15.099693, -4.5776367e-05)
-bones/132/rotation = Quaternion(0.15417345, -0.0061564753, 0.05703562, 0.986377)
+bones/132/rotation = Quaternion(0.10427797, -0.0042970693, 0.051882606, 0.9931847)
 bones/132/scale = Vector3(0.99999994, 1, 1)
 bones/132/bone_meta/extras = {
 "transformData": {
@@ -4578,7 +4592,7 @@ bones/135/parent = 132
 bones/135/rest = Transform3D(0.9963402, 0.009532373, -0.08494278, -0.08546539, 0.0954622, -0.99175733, -0.0013449788, 0.9953874, 0.09592754, 3.3217873e-12, 3.620224, 2.4073188e-11)
 bones/135/enabled = true
 bones/135/position = Vector3(3.3217873e-12, 3.620224, 2.4073188e-11)
-bones/135/rotation = Quaternion(0.24325109, 2.0675358e-07, 0.029644452, 0.96951026)
+bones/135/rotation = Quaternion(0.25006458, 3.4272662e-07, 0.030474769, 0.9677494)
 bones/135/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
 bones/135/bone_meta/extras = {
 "transformData": {
@@ -4612,7 +4626,7 @@ bones/138/parent = 135
 bones/138/rest = Transform3D(0.9996003, -0.028256629, -0.0009131655, 0.023285046, 0.84118575, -0.5402447, 0.016033636, 0.5400075, 0.84150743, 7.640999e-12, 2.832512, 9.524882e-09)
 bones/138/enabled = true
 bones/138/position = Vector3(7.640999e-12, 2.832512, 9.524882e-09)
-bones/138/rotation = Quaternion(0.05335215, 0.016342163, 0.007389428, 0.99841475)
+bones/138/rotation = Quaternion(0.06609333, 0.0073503177, 0.008548586, 0.99774975)
 bones/138/scale = Vector3(1, 1, 0.99999994)
 bones/138/bone_meta/extras = {
 "transformData": {
@@ -4655,7 +4669,7 @@ bones/141/bone_meta/extras = {
 "parentMatrixWorld": {
 "elements": [0.999600284655746, 0.02328504699490297, 0.01603363646890054, 0.0, -0.0282566282455986, 0.8411857401190269, 0.5400075109846683, 0.0, -0.00091316600995472, -0.5402447182028822, 0.841507462191722, 0.0, 7.640999e-12, 2.8325119018553835, 9.524882e-09, 1.0]
 },
-"preRotation": [1.5568641604659638e-10, -3.371856971389556e-09, -2.3800519456425235e-10],
+"preRotation": [1.5568641604659638e-10, -3.3718569713895562e-09, -2.3800519456425235e-10],
 "rotation": [4.560221006778115e-10, 3.371847529034667e-09, 2.3801791667675325e-10],
 "scale": [1.0000000000000002, 0.9999999999999998, 1.0],
 "translation": [8.881784e-16, 4.715560913085923, 1.5891715e-08]
@@ -4680,7 +4694,7 @@ bones/144/parent = 105
 bones/144/rest = Transform3D(0.9966415, -0.030219404, 0.07610812, 0.08043404, 0.1868946, -0.97908163, 0.0153630655, 0.9819151, 0.18869758, -3.512063, 15.621653, 0.772995)
 bones/144/enabled = true
 bones/144/position = Vector3(-3.512063, 15.621653, 0.772995)
-bones/144/rotation = Quaternion(0.2422013, -0.0026076047, 0.03989774, 0.9694019)
+bones/144/rotation = Quaternion(0.20205235, -0.0014623886, 0.031683963, 0.9788611)
 bones/144/scale = Vector3(0.99999994, 1, 1)
 bones/144/bone_meta/extras = {
 "transformData": {
@@ -4690,7 +4704,7 @@ bones/144/bone_meta/extras = {
 "elements": [0.811722090124545, 0.20442235205128576, 0.5471003122164408, 0.0, -0.35875797105406904, 0.9137056171976824, 0.1908789246503392, 0.0, -0.4608687099930679, -0.35121723712301234, 0.815013181314858, 0.0, 2.6645353e-15, 26.713130951031367, 5.684342e-13, 1.0]
 },
 "preRotation": [0.00029777052106469, 2.550488264464056e-15, 0.00085508335723366],
-"rotation": [-4.2511299504452365e-11, 5.983191411640162e-20, 1.151252472568234e-14],
+"rotation": [-4.2511299504452365e-11, 5.983191411640162e-20, 1.1512524725682341e-14],
 "scale": [1.0000000000000002, 1.0, 1.0],
 "translation": [-3.512062910930283, 15.621652356882578, 0.7729949951170738]
 }
@@ -4714,7 +4728,7 @@ bones/147/parent = 144
 bones/147/rest = Transform3D(0.9997248, 0.01771057, -0.01538178, -0.019833568, 0.2880432, -0.957412, -0.0125256935, 0.9574536, 0.28831518, -1.724132e-11, 2.9360352, 4.973799e-12)
 bones/147/enabled = true
 bones/147/position = Vector3(-1.724132e-11, 2.9360352, 4.973799e-12)
-bones/147/rotation = Quaternion(0.1740937, 1.8998978e-07, 0.021216381, 0.9845005)
+bones/147/rotation = Quaternion(0.19677407, 2.6635823e-07, 0.023980306, 0.9801555)
 bones/147/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
 bones/147/bone_meta/extras = {
 "transformData": {
@@ -4724,7 +4738,7 @@ bones/147/bone_meta/extras = {
 "elements": [0.9966415316125296, 0.08043403204750188, 0.01536306263246301, 0.0, -0.03021940068100637, 0.1868946427854662, 0.9819150255156772, 0.0, 0.07610811407036921, -0.9790815573789314, 0.18869763147863183, 0.0, -3.512062910930283, 15.621652356882578, 0.7729949951170738, 1.0]
 },
 "preRotation": [-0.00055224461473586, -5.536179546223178e-09, -0.00106539138072241],
-"rotation": [3.1707257178093105e-07, 4.4554439476568205e-19, -4.6198993277007156e-14],
+"rotation": [3.1707257178093105e-07, 4.4554439476568205e-19, -4.619899327700715e-14],
 "scale": [1.0000000000000002, 1.0, 1.0],
 "translation": [-1.7241319483218828e-11, 2.9360351562499147, 4.973799e-12]
 }
@@ -4748,7 +4762,7 @@ bones/150/parent = 147
 bones/150/rest = Transform3D(0.99978054, -0.015502279, 0.014090661, 0.020918032, 0.77538794, -0.6311386, -0.0011416427, 0.63129485, 0.77554214, 7.283063e-12, 3.4355545, 1.9006109e-08)
 bones/150/enabled = true
 bones/150/position = Vector3(7.283063e-12, 3.4355545, 1.9006109e-08)
-bones/150/rotation = Quaternion(0.072699055, 0.018418225, 0.01022501, 0.99713147)
+bones/150/rotation = Quaternion(0.08771147, 0.009046513, 0.011497671, 0.9960385)
 bones/150/scale = Vector3(1, 1, 1)
 bones/150/bone_meta/extras = {
 "transformData": {
@@ -4758,7 +4772,7 @@ bones/150/bone_meta/extras = {
 "elements": [0.9997248304133394, -0.01983356858336353, -0.01252569375861914, 0.0, 0.01771056915751785, 0.2880432258990595, 0.9574536096898312, 0.0, -0.01538178100879325, -0.9574119847407488, 0.2883152289597718, 0.0, -1.7241319483218828e-11, 2.9360351562499147, 4.973799e-12, 1.0]
 },
 "preRotation": [-2.568067182339e-05, 7.764213265487943e-15, -0.00057256919598116],
-"rotation": [-1.457243548470127e-07, -2.374357109279919e-20, 5.327613510820474e-14],
+"rotation": [-1.457243548470127e-07, -2.374357109279919e-20, 5.3276135108204746e-14],
 "scale": [1.0000000000000004, 1.0, 1.0],
 "translation": [7.283063e-12, 3.435554504394645, 1.9006109e-08]
 }
@@ -4816,7 +4830,7 @@ bones/156/parent = 105
 bones/156/rest = Transform3D(0.9976295, 0.06878047, 0.0021446785, -0.0017445274, 0.056435347, -0.9984048, -0.06879178, 0.9960343, 0.056421556, -6.4332056, 14.089673, 1.0011597)
 bones/156/enabled = true
 bones/156/position = Vector3(-6.4332056, 14.089673, 1.0011597)
-bones/156/rotation = Quaternion(0.33704755, -0.009183601, 0.06643064, 0.93909615)
+bones/156/rotation = Quaternion(0.28298727, -0.005713028, 0.05367044, 0.9576038)
 bones/156/scale = Vector3(1, 1, 1)
 bones/156/bone_meta/extras = {
 "transformData": {
@@ -4850,7 +4864,7 @@ bones/159/parent = 156
 bones/159/rest = Transform3D(0.9999993, 0.0010337925, -0.00055007124, -0.0010489202, 0.5819075, -0.8132543, -0.0005206455, 0.8132543, 0.5819082, 3.0500047e-12, 2.4747467, 3.7516656e-12)
 bones/159/enabled = true
 bones/159/position = Vector3(3.0500047e-12, 2.4747467, 3.7516656e-12)
-bones/159/rotation = Quaternion(0.15180883, 1.7834842e-07, 0.018500475, 0.9882367)
+bones/159/rotation = Quaternion(0.17493421, 1.8812716e-07, 0.021318858, 0.98434937)
 bones/159/scale = Vector3(0.99999994, 1, 1)
 bones/159/bone_meta/extras = {
 "transformData": {
@@ -4884,7 +4898,7 @@ bones/162/parent = 159
 bones/162/rest = Transform3D(0.9999999, 0.000537923, -0.000113389215, -0.0005335839, 0.900092, -0.43569958, -0.0001323121, 0.43569955, 0.9000922, 1.9539925e-14, 2.0737839, -6.668017e-10)
 bones/162/enabled = true
 bones/162/position = Vector3(1.9539925e-14, 2.0737839, -6.668017e-10)
-bones/162/rotation = Quaternion(0.06254309, 3.3294786e-08, 0.007622015, 0.9980132)
+bones/162/rotation = Quaternion(0.09689959, 8.731149e-08, 0.011808891, 0.9952242)
 bones/162/scale = Vector3(1, 1, 1)
 bones/162/bone_meta/extras = {
 "transformData": {
@@ -4952,7 +4966,7 @@ bones/168/parent = 0
 bones/168/rest = Transform3D(-0.9402071, 0.29382956, 0.1722633, -0.14544855, -0.803689, 0.5769996, 0.30798566, 0.5174437, 0.7983713, 9.418068, -4.8750916, 1.8976743)
 bones/168/enabled = true
 bones/168/position = Vector3(9.418068, -4.8750916, 1.8976743)
-bones/168/rotation = Quaternion(0.057145093, 0.11054493, 0.9904152, -0.05993392)
+bones/168/rotation = Quaternion(0.053097025, 0.10235001, 0.9916872, -0.05711208)
 bones/168/scale = Vector3(0.99999994, 0.9999999, 0.99999994)
 bones/168/bone_meta/extras = {
 "transformData": {
@@ -4986,7 +5000,7 @@ bones/171/parent = 168
 bones/171/rest = Transform3D(0.9920274, 0.017883219, -0.12474743, 0.035722084, 0.909377, 0.41443634, 0.1208539, -0.4155884, 0.901488, 5.3290705e-15, 48.47812, 3.7303494e-14)
 bones/171/enabled = true
 bones/171/position = Vector3(5.3290705e-15, 48.47812, 3.7303494e-14)
-bones/171/rotation = Quaternion(-0.24277271, -0.078867875, 0.02805071, 0.96646494)
+bones/171/rotation = Quaternion(-0.24901421, -0.08289231, 0.031642277, 0.9644271)
 bones/171/scale = Vector3(1, 1, 1)
 bones/171/bone_meta/extras = {
 "transformData": {
@@ -5020,7 +5034,7 @@ bones/174/parent = 171
 bones/174/rest = Transform3D(0.92764103, -0.033903595, -0.37193108, -0.19063294, 0.8133833, -0.5496061, 0.3211561, 0.58073944, 0.7480645, 1.0108746e-06, 51.588, 2.0428104e-13)
 bones/174/enabled = true
 bones/174/position = Vector3(1.0108746e-06, 51.588, 2.0428104e-13)
-bones/174/rotation = Quaternion(0.49963662, -0.0413242, -0.05706649, 0.86336493)
+bones/174/rotation = Quaternion(0.5076304, -0.034719512, -0.057250045, 0.85896945)
 bones/174/scale = Vector3(1, 1, 1)
 bones/174/bone_meta/extras = {
 "transformData": {
@@ -5054,7 +5068,7 @@ bones/177/parent = 174
 bones/177/rest = Transform3D(0.9979252, 0.044714075, 0.046324696, 0.0012321417, 0.7061092, -0.70810187, -0.06437242, 0.7066898, 0.70458907, -6.859672e-08, 21.4, -5.7864487e-09)
 bones/177/enabled = true
 bones/177/position = Vector3(-6.859672e-08, 21.4, -5.7864487e-09)
-bones/177/rotation = Quaternion(0.3570747, -0.019049501, -0.008441895, 0.9338435)
+bones/177/rotation = Quaternion(0.35689995, -0.019035976, -0.008440675, 0.9339106)
 bones/177/scale = Vector3(1, 1, 1)
 bones/177/bone_meta/extras = {
 "transformData": {
@@ -5120,7 +5134,7 @@ bones/183/parent = 0
 bones/183/rest = Transform3D(-0.8896116, -0.05902607, 0.45288768, 0.44308686, 0.12891388, 0.8871614, -0.110749155, 0.9898976, -0.088529594, -9.418088, -4.8750873, 1.8976767)
 bones/183/enabled = true
 bones/183/position = Vector3(-9.418088, -4.8750873, 1.8976767)
-bones/183/rotation = Quaternion(-0.10220397, 0.14065365, 0.9845972, 0.01841833)
+bones/183/rotation = Quaternion(-0.081588395, 0.1351829, 0.9872581, 0.019761866)
 bones/183/scale = Vector3(1, 1, 1)
 bones/183/bone_meta/extras = {
 "transformData": {
@@ -5154,7 +5168,7 @@ bones/186/parent = 183
 bones/186/rest = Transform3D(0.9616888, 0.24874626, 0.11523859, -0.23632334, 0.53916204, 0.80836594, 0.13894574, -0.80463004, 0.57729065, -2.8388888e-07, 48.478073, -1.5099033e-14)
 bones/186/enabled = true
 bones/186/position = Vector3(-2.8388888e-07, 48.478073, -1.5099033e-14)
-bones/186/rotation = Quaternion(-0.28879723, 0.056240674, -0.012974933, 0.95564884)
+bones/186/rotation = Quaternion(-0.3059945, 0.053618662, -0.008801033, 0.9504814)
 bones/186/scale = Vector3(1, 0.99999994, 0.99999994)
 bones/186/bone_meta/extras = {
 "transformData": {
@@ -5164,7 +5178,7 @@ bones/186/bone_meta/extras = {
 "elements": [-0.8896115425155062, 0.4430868520942311, -0.11074916318573472, 0.0, -0.05902604568103378, 0.1289139342049341, 0.9898975393205872, 0.0, 0.4528876920124636, 0.8871613460486872, -0.08852967334444117, 0.0, -9.41808818229732, -4.875087144693083, 1.897676648268288, 1.0]
 },
 "preRotation": [-9.110167340354188, 4.165784830069714e-16, 8.277669364803714e-15],
-"rotation": [-0.00578451658965261, 4.1525253039567406e-22, -8.99253266525e-06],
+"rotation": [-0.00578451658965261, 4.152525303956741e-22, -8.99253266525e-06],
 "translation": [-2.838888768508241e-07, 48.47807272342334, -1.5099033134902132e-14]
 }
 }
@@ -5187,7 +5201,7 @@ bones/189/parent = 186
 bones/189/rest = Transform3D(0.9829697, -0.078626916, 0.16609758, 0.16530642, 0.7731573, -0.6122922, -0.080276914, 0.6293216, 0.7729877, 6.521747e-07, 51.587982, 2.0428104e-14)
 bones/189/enabled = true
 bones/189/position = Vector3(6.521747e-07, 51.587982, 2.0428104e-14)
-bones/189/rotation = Quaternion(0.5302307, 0.07346665, -0.040471412, 0.84369427)
+bones/189/rotation = Quaternion(0.5471214, 0.09945135, -0.054493986, 0.82933587)
 bones/189/scale = Vector3(1, 1, 1)
 bones/189/bone_meta/extras = {
 "transformData": {
@@ -5221,7 +5235,7 @@ bones/192/parent = 189
 bones/192/rest = Transform3D(0.99959785, -0.012288857, 0.025555413, 0.026384164, 0.73330235, -0.67939055, -0.010390914, 0.67979157, 0.73333174, 4.1052246e-08, 21.4, -3.4044731e-09)
 bones/192/enabled = true
 bones/192/position = Vector3(4.1052246e-08, 21.4, -3.4044731e-09)
-bones/192/rotation = Quaternion(0.3534862, 0.01877048, 0.008423015, 0.93521357)
+bones/192/rotation = Quaternion(0.35369816, 0.018786917, 0.008424385, 0.93513304)
 bones/192/scale = Vector3(0.99999994, 1, 1)
 bones/192/bone_meta/extras = {
 "transformData": {
@@ -5337,7 +5351,7 @@ metadata/extras = {
 }
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="AuxScene/Node/Skeleton3D" unique_id=1652202995]
-transform = Transform3D(0.3852628, -0.18537948, 0.9039949, 0.18329684, -0.94472253, -0.27184853, 0.9044194, 0.27043247, -0.32998705, -46.15176, 109.37245, 6.5159626)
+transform = Transform3D(0.39911878, -0.14444606, 0.90544987, 0.19993418, -0.95003945, -0.23968957, 0.8948353, 0.27669495, -0.3502988, -47.939606, 107.85397, 9.160839)
 bone_name = "mixamorigRightHand"
 bone_idx = 105
 

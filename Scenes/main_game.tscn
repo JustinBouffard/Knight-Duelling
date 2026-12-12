@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://ccqeywdov6x7b" path="res://Scripts/world_environment.gd" id="1_18r40"]
 [ext_resource type="PackedScene" uid="uid://bwousrull45kd" path="res://Scenes/knight.tscn" id="1_l756w"]
+[ext_resource type="AudioStream" uid="uid://pex04ap8d6lp" path="res://Music/nastelbom-epic-medieval-636011.mp3" id="2_0xqxu"]
 [ext_resource type="NavigationMesh" uid="uid://cplnpmr66ds3j" path="res://Assets/forest_nav_mesh.tres" id="2_bb2iq"]
 [ext_resource type="Material" uid="uid://bf1uxk1n4kb4c" path="res://Assets/forest_ground_06_2k.gltf/forest_ground_06.tres" id="2_pu3va"]
 [ext_resource type="PackedScene" uid="uid://udk4ry1i857j" path="res://Scenes/Squire.tscn" id="3_0e3vx"]
 [ext_resource type="Script" uid="uid://1p8f0h43tuol" path="res://Scripts/forest.gd" id="4_6j5ir"]
 [ext_resource type="PackedScene" uid="uid://cnn1rbbmmu2k3" path="res://Scenes/tree.tscn" id="5_mgc0q"]
 [ext_resource type="PackedScene" uid="uid://ddlimhnd1vsav" path="res://Scenes/enemy_knight.tscn" id="8_6y7pd"]
+[ext_resource type="Script" uid="uid://ce7v4ei5ndpu1" path="res://Scripts/main_game.gd" id="9_game"]
+[ext_resource type="PackedScene" uid="uid://y5cgnbtve8gm" path="res://Scenes/pause_menu.tscn" id="10_pause"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pu3va"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -29,6 +32,11 @@ material = ExtResource("2_pu3va")
 size = Vector2(1, 1)
 
 [node name="MainGame" type="Node3D" unique_id=2121635963]
+script = ExtResource("9_game")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2128955880]
+stream = ExtResource("2_0xqxu")
+bus = &"Music"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=702735986]
 environment = SubResource("Environment_6j5ir")
@@ -90,3 +98,7 @@ knight = NodePath("../Knight")
 [node name="EnemyKnight" parent="." unique_id=833957559 node_paths=PackedStringArray("movement_target") instance=ExtResource("8_6y7pd")]
 transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 33.76976, 2, 5.8873224)
 movement_target = NodePath("../Knight")
+
+[node name="PauseMenu" parent="." unique_id=696682812 instance=ExtResource("10_pause")]
+
+[connection signal="finished" from="Music" to="Music" method="play"]

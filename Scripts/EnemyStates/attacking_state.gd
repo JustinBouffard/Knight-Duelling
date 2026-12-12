@@ -5,6 +5,9 @@ extends State
 func enter(_msg := {}) -> void:
 	state_machine.character_body.movement_speed /= 4
 	state_machine.isAttacking = true
+	var sound: AudioStreamPlayer3D = $"../../AttackSound"
+	if sound.stream:
+		sound.play()
 	$"../../AuxScene/Node/Skeleton3D/BoneAttachment3D/Sword".is_active = true
 
 	

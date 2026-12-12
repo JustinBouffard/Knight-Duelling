@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://y5cgnbtve8gm"]
+
+[ext_resource type="Script" uid="uid://bu7qdidhkid0q" path="res://Scripts/pause_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/settings.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://51wghtyiyafd" path="res://Music/deuslower-mountain-knight-castle-medieval-fantasy-orchestral-music-264986.mp3" id="2_vmyb1"]
+[ext_resource type="Theme" uid="uid://dlsday2n3v7ng" path="res://Assets/UI/menu_theme.tres" id="3"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1266723613]
+process_mode = 3
+layer = 10
+script = ExtResource("1")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1037564878]
+stream = ExtResource("2_vmyb1")
+bus = &"Music"
+
+[node name="Hint" type="Label" parent="." unique_id=1660888738]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 58.0
+offset_right = -24.0
+offset_bottom = 84.0
+grow_horizontal = 0
+theme = ExtResource("3")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "ESC - Pause"
+horizontal_alignment = 2
+
+[node name="Overlay" type="Control" parent="." unique_id=1425828664]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3")
+
+[node name="Dim" type="ColorRect" parent="Overlay" unique_id=947276298]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Center" type="CenterContainer" parent="Overlay" unique_id=290541798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Overlay/Center" unique_id=397933024]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Overlay/Center/Buttons" unique_id=168091507]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Overlay/Center/Buttons" unique_id=1954522018]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Resume"
+
+[node name="Settings" type="Button" parent="Overlay/Center/Buttons" unique_id=931863466]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="MainMenu" type="Button" parent="Overlay/Center/Buttons" unique_id=1677620213]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="Settings" parent="Overlay/Center" unique_id=1843729407 instance=ExtResource("2")]
+visible = false
+layout_mode = 2
+
+[connection signal="finished" from="Music" to="Music" method="play"]
+[connection signal="pressed" from="Overlay/Center/Buttons/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Overlay/Center/Buttons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Overlay/Center/Buttons/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="back_pressed" from="Overlay/Center/Settings" to="." method="_on_settings_back"]
