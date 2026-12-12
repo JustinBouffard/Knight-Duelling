@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://1p8f0h43tuol" path="res://Scripts/forest.gd" id="4_6j5ir"]
 [ext_resource type="PackedScene" uid="uid://cnn1rbbmmu2k3" path="res://Scenes/tree.tscn" id="5_mgc0q"]
 [ext_resource type="Script" uid="uid://cb5mkrihi7mwr" path="res://Scripts/spawner_generator.gd" id="8_6y7pd"]
-[ext_resource type="PackedScene" uid="uid://ddlimhnd1vsav" path="res://Scenes/enemy_knight.tscn" id="11_enemy"]
 [ext_resource type="Script" uid="uid://ce7v4ei5ndpu1" path="res://Scripts/main_game.gd" id="9_game"]
 [ext_resource type="PackedScene" uid="uid://y5cgnbtve8gm" path="res://Scenes/pause_menu.tscn" id="10_pause"]
 
@@ -37,7 +36,6 @@ script = ExtResource("9_game")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2128955880]
 stream = ExtResource("2_0xqxu")
-bus = &"Music"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=702735986]
 environment = SubResource("Environment_6j5ir")
@@ -96,12 +94,9 @@ tree_scale = 5.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06801522, 2.6792775e-05, 2.9367557)
 knight = NodePath("../Knight")
 
-[node name="EnemyKnight" parent="." unique_id=833957559 node_paths=PackedStringArray("movement_target") instance=ExtResource("11_enemy")]
-transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 33.76976, 2, 5.8873224)
-movement_target = NodePath("../Knight")
-
 [node name="PauseMenu" parent="." unique_id=696682812 instance=ExtResource("10_pause")]
 
-[connection signal="finished" from="Music" to="Music" method="play"]
 [node name="Spawners" type="Node3D" parent="." unique_id=1271712188]
 script = ExtResource("8_6y7pd")
+
+[connection signal="finished" from="Music" to="Music" method="play"]

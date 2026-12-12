@@ -3,6 +3,11 @@ extends CharacterBody3D
 @export var movement_speed: float = 10.0
 @onready var movement_target: Node3D = $"../../Knight"
 var agent_active = false
+var strong_color = Color("d7b612")
+var fast_color = Color("000098")
+var tank_color = Color("006200")
+var boss_color = Color("000000")
+var armor_material
 
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 
@@ -11,6 +16,42 @@ var agent_active = false
 @onready var health_bar: ProgressBar = $HealthBarViewport/HealthBar
 @onready var health_bar_sprite: Sprite3D = $HealthBarSprite
 @export var loot_value: int = 10
+
+func set_variant_color(variant: Dictionary) -> void:
+	var speed_multiplier := float(variant.get("speed_multi", 1.0))
+	var damage_multiplier := float(variant.get("damage_multi", 1.0))
+	var health_multiplier := float(variant.get("health_multi", 1.0))
+	var variant_color: Color
+
+	if speed_multiplier > 1.0 and damage_multiplier > 1.0 and health_multiplier > 1.0:
+		variant_color = boss_color
+	elif speed_multiplier > 1.0:
+		variant_color = fast_color
+	elif damage_multiplier > 1.0:
+		variant_color = strong_color
+	elif health_multiplier > 1.0:
+		variant_color = tank_color
+	else:
+		return
+
+	var skeleton_path := "AuxScene/Node/Skeleton3D/"
+	var body_armor := get_node(skeleton_path + "Body") as MeshInstance3D
+	armor_material = _tinted_material(body_armor, variant_color)
+	body_armor.set_surface_override_material(0, armor_material)
+
+	var lower_armor := get_node(skeleton_path + "Lower_Armor") as MeshInstance3D
+	lower_armor.set_surface_override_material(0, _tinted_material(lower_armor, variant_color))
+
+
+func _tinted_material(mesh: MeshInstance3D, tint: Color) -> StandardMaterial3D:
+	var base_material := mesh.get_active_material(0) as StandardMaterial3D
+	if base_material == null:
+		push_error("Enemy armor surface must use a StandardMaterial3D.")
+		return null
+
+	var tinted := base_material.duplicate() as StandardMaterial3D
+	tinted.albedo_color = tint
+	return tinted
 
 func take_damage(damage: float):
 	if not state_machine.state is Dead:

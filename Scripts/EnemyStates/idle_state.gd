@@ -6,6 +6,7 @@ func enter(_msg := {}) -> void:
 	
 func exit() -> void:
 	state_machine.isIdle = false
+	state_machine.character_body.reparent(get_tree().current_scene)
 
 func update(_delta: float) -> void:
 	var character_body: CharacterBody3D = state_machine.character_body

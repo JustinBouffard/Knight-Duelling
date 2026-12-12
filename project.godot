@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+EnemyManager="*uid://ptf4fqgp7eco"
 UIAudio="*res://Scenes/ui_audio.tscn"
 
 [display]

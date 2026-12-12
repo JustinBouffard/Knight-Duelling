@@ -72,6 +72,7 @@ transform = Transform3D(-4.371139e-06, -1.6292068e-05, 100, -100, -5.960463e-06,
 
 [node name="lp_Material_0" type="MeshInstance3D" parent="Sketchfab_model/b28ee4a0efaa4588bea05913583a15a6_fbx/RootNode/lp" unique_id=2086164560]
 transform = Transform3D(0.99952036, -0.029551804, -0.009236216, 0.029261947, 0.9991187, -0.030094467, 0.010117529, 0.02980973, 0.99950427, 0.010717154, -0.0038647354, -0.012187645)
+visibility_range_end = 40.0
 mesh = SubResource("ArrayMesh_l71cg")
 
 [node name="StaticBody3D" type="Area3D" parent="Sketchfab_model/b28ee4a0efaa4588bea05913583a15a6_fbx/RootNode/lp/lp_Material_0" unique_id=1804261186]

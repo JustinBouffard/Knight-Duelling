@@ -1,7 +1,7 @@
 extends Node
 
 var difficulty: int = 0
-var kills = 0
+var kills: int = 0
 signal difficulty_increased
 
 func kill():
