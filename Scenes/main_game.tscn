@@ -44,28 +44,32 @@ script = ExtResource("1_18r40")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=22684192]
 transform = Transform3D(0.9003075, 0.17084469, -0.40032303, 0, 0.91974485, 0.39251682, 0.43525445, -0.35338584, 0.8280532, 0, 0, 0)
 
-[node name="WorldBoundary" type="StaticBody3D" parent="." unique_id=833251741]
+[node name="WorldGround" type="StaticBody3D" parent="." unique_id=833251741]
+collision_layer = 3
+collision_mask = 3
 
-[node name="Ground" type="CollisionShape3D" parent="WorldBoundary" unique_id=2009624039]
+[node name="Ground" type="CollisionShape3D" parent="WorldGround" unique_id=2009624039]
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
-[node name="Wall1" type="CollisionShape3D" parent="WorldBoundary" unique_id=755954107]
+[node name="WorldWalls" type="StaticBody3D" parent="." unique_id=1324068374]
+
+[node name="Wall1" type="CollisionShape3D" parent="WorldWalls" unique_id=1794332588]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -100, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
-[node name="Wall2" type="CollisionShape3D" parent="WorldBoundary" unique_id=554028642]
+[node name="Wall2" type="CollisionShape3D" parent="WorldWalls" unique_id=849823969]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 100, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
-[node name="Wall3" type="CollisionShape3D" parent="WorldBoundary" unique_id=554929515]
+[node name="Wall3" type="CollisionShape3D" parent="WorldWalls" unique_id=116542256]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -100)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
-[node name="Wall4" type="CollisionShape3D" parent="WorldBoundary" unique_id=716573218]
+[node name="Wall4" type="CollisionShape3D" parent="WorldWalls" unique_id=1216678208]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 100)
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
@@ -98,5 +102,6 @@ knight = NodePath("../Knight")
 
 [node name="Spawners" type="Node3D" parent="." unique_id=1271712188]
 script = ExtResource("8_6y7pd")
+density_threshold = 0.5
 
 [connection signal="finished" from="Music" to="Music" method="play"]
