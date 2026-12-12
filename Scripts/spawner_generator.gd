@@ -5,10 +5,9 @@ var area_radius: float = 15000
 var spawner_count: int = 50
 const custom_seed = 76543125572
 var max_spawners = 200
-<<<<<<< Updated upstream
-var generated_spawner_attempts := 0
-=======
 var enemy_difficulty = 0
+var generated_spawner_attempts := 0
+
 var variants = [{
 		# Fast
 		"speed_multi" : 2.0,
@@ -35,7 +34,6 @@ var variants = [{
 		"loot_multi" : 2.0
 	}
 ]
->>>>>>> Stashed changes
 
 @export var noise_scale: float = 0.08
 @export var density_threshold: float = 0.0
@@ -92,14 +90,11 @@ func generate_spawners(multiplier: float):
 			0.97,
 			position.y
 		)
-<<<<<<< Updated upstream
-	generated_spawner_attempts = maxi(generated_spawner_attempts, target_count)
-=======
+
+		generated_spawner_attempts = maxi(generated_spawner_attempts, target_count)
 		if true: #enemy_difficulty > 2 and rng.randi_range(0, 9) < enemy_difficulty:
 			spawner.add_variant(variants[rng.randi_range(0, variants.size() - 1)])
 	
->>>>>>> Stashed changes
-
 func random_position_in_circle() -> Vector2:
 	var angle = rng.randf() * TAU
 	var distance = sqrt(rng.randf() * area_radius)

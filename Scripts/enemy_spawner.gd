@@ -3,7 +3,10 @@ extends Node3D
 @export var enemy_scene = preload("res://Scenes/enemy_knight.tscn")
 var enemy: Node3D
 var is_waiting_for_respawn = true
+var enemy_variant: Dictionary = {}
 
+func add_variant(variant: Dictionary) -> void:
+	enemy_variant = variant.duplicate()
 	
 func _process(delta: float) -> void:
 	if is_waiting_for_respawn and (global_position - $"../../Knight".global_position).length() > 30:
@@ -17,10 +20,8 @@ func respawn_enemy():
 	$"..".add_child(enemy)
 	enemy.global_position = global_position
 	enemy.reset_physics_interpolation()
-
+	_apply_variant()
 	enemy.tree_exited.connect(_on_enemy_removed)
-<<<<<<< Updated upstream
-=======
 	
 
 func _apply_variant() -> void:
@@ -43,7 +44,6 @@ func _apply_variant() -> void:
 	var loot = enemy.get("loot_value")
 	enemy.set("loot_value", loot * enemy_variant.get("loot_multi"))
 	
->>>>>>> Stashed changes
 func _on_enemy_removed() -> void:
 	if $RespawnTimer.is_inside_tree():
 		$RespawnTimer.start()
