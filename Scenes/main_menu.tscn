@@ -157,7 +157,7 @@ text = "THE SHOP"
 
 [node name="Shop" type="Label" parent="Instructions/Content/Scroll/Sections" unique_id=1603952654]
 layout_mode = 2
-text = "Your squire collects gold from nearby defeated enemies. Press V to open the shop. Spend gold on damage, movement speed, or faster squire looting."
+text = "Your squire collects gold from nearby defeated enemies. Press V to open the shop. Spend gold on upgrades or heal 20% of your maximum health for $15. Healing has a 40-second cooldown. The game keeps running while the shop is open, so watch out for enemies."
 autowrap_mode = 3
 
 [node name="Back" type="Button" parent="Instructions/Content" unique_id=1210529610]

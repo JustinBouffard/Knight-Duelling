@@ -18,6 +18,9 @@ signal died
 
 const MIN_FOV := 25.0
 const MAX_FOV := 150.0
+const HEAL_COST := 15
+const HEAL_FRACTION := 0.2
+const HEAL_COOLDOWN := 40.0
 
 const SHOP_UPGRADES := {
 	"Damage": [
@@ -44,7 +47,9 @@ const SHOP_UPGRADES := {
 @onready var shop_overlay: Control = $CanvasLayer/ShopOverlay
 @onready var shop_balance: Label = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/ShopBalance
 @onready var shop_upgrade_list: VBoxContainer = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList
+@onready var heal_button: Button = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList/HealRow/HealButton
 @onready var shop_close: Button = $CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Footer/Close
+@onready var heal_cooldown: Timer = $HealCooldown
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var blood: CPUParticles3D = $Blood
 
@@ -69,11 +74,14 @@ func _ready() -> void:
 	$SlashSound.bus = &"SFX"
 	$HurtSound.bus = &"SFX"
 	$LootSound.bus = &"SFX"
+	$HealSound.bus = &"SFX"
 	slash_hitbox.monitoring = false
 	slash_hitbox.body_entered.connect(_on_slash_hit)
 	animation_tree.active = true
 	shop_toggle.pressed.connect(_toggle_shop)
 	shop_close.pressed.connect(_toggle_shop)
+	heal_button.pressed.connect(_purchase_heal)
+	heal_cooldown.timeout.connect(_update_heal_button)
 	_build_shop()
 	_update_shop_ui()
 	health = max_health
@@ -99,6 +107,12 @@ func handle_hit(damage: float) -> void:
 
 func _update_health_bar() -> void:
 	health_bar.value = health
+	_update_shop_balance()
+	_update_heal_button()
+
+func _process(_delta: float) -> void:
+	if shop_overlay.visible and not heal_cooldown.is_stopped():
+		_update_heal_button()
 
 func _physics_process(delta: float) -> void:
 	if not input_enabled:
@@ -248,7 +262,6 @@ func _toggle_shop() -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		camera_pivot.set("is_camera_captured", false)
 		shop_close.grab_focus()
-		get_tree().paused = true
 	else:
 		input_enabled = input_enabled_before_shop
 		Input.set_mouse_mode(
@@ -258,9 +271,36 @@ func _toggle_shop() -> void:
 		)
 		camera_pivot.set("is_camera_captured", mouse_captured_before_shop)
 		mouse_captured_before_shop = false
-		get_tree().paused = false
 
 	_update_shop_ui()
+
+func _purchase_heal() -> void:
+	if health <= 0.0 or health >= max_health or loot_collected < HEAL_COST or not heal_cooldown.is_stopped():
+		return
+	loot_collected -= HEAL_COST
+	health = minf(max_health, health + max_health * HEAL_FRACTION)
+	heal_cooldown.start(HEAL_COOLDOWN)
+	_update_health_bar()
+	_update_money_counter()
+	if $HealSound.stream:
+		$HealSound.play()
+
+func _update_heal_button() -> void:
+	if not heal_cooldown.is_stopped():
+		heal_button.text = "HEAL - READY IN %ds" % ceili(heal_cooldown.time_left)
+	elif health >= max_health:
+		heal_button.text = "HEAL - HEALTH FULL"
+	else:
+		heal_button.text = "HEAL +20% HEALTH"
+	heal_button.disabled = (
+		health <= 0.0 or health >= max_health
+		or loot_collected < HEAL_COST or not heal_cooldown.is_stopped()
+	)
+
+func _update_shop_balance() -> void:
+	shop_balance.text = "GOLD: $%d  |  HEALTH: %s / %s" % [
+		loot_collected, snappedf(health, 0.1), snappedf(max_health, 0.1)
+	]
 
 func _build_shop() -> void:
 	for category_key in SHOP_UPGRADES:
@@ -298,7 +338,8 @@ func _build_shop() -> void:
 		upgrade_price_labels[category] = category_prices
 
 func _update_shop_ui() -> void:
-	shop_balance.text = "YOUR GOLD: $%d" % loot_collected
+	_update_shop_balance()
+	_update_heal_button()
 	var squires := get_tree().get_nodes_in_group("squire")
 	var squire_available := not squires.is_empty() and not squires[0].is_queued_for_deletion()
 	var squire_can_upgrade := (

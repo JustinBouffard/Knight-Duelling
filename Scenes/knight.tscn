@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://bwhg7cjw3hifr" path="res://SFX/666herohero-slash-21834.mp3" id="6_ogjxi"]
 [ext_resource type="AudioStream" uid="uid://doa0wr4m7u1m4" path="res://SFX/freesound_community-male_hurt7-48124.mp3" id="7_d3yjk"]
 [ext_resource type="AudioStream" uid="uid://dxh25nmhs467s" path="res://SFX/yodguard-item-pickup-3-540193.mp3" id="8_ooq44"]
+[ext_resource type="AudioStream" path="res://SFX/heal.wav" id="9_heal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lh5hi"]
 resource_name = "Paladin_MAT"
@@ -6351,6 +6352,30 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
+[node name="HealTitle" type="Label" parent="CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "HEALING"
+
+[node name="HealRow" type="HBoxContainer" parent="CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HealButton" type="Button" parent="CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList/HealRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "HEAL +20% HEALTH"
+
+[node name="Price" type="Label" parent="CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Scroll/ShopUpgradeList/HealRow"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "$15"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="Footer" type="HBoxContainer" parent="CanvasLayer/ShopOverlay/ShopPanel/ShopContent" unique_id=1943091562]
 layout_mode = 2
 theme_override_constants/separation = 16
@@ -6359,6 +6384,7 @@ theme_override_constants/separation = 16
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
+text = "WORLD STILL ACTIVE"
 vertical_alignment = 1
 
 [node name="Close" type="Button" parent="CanvasLayer/ShopOverlay/ShopPanel/ShopContent/Footer" unique_id=726195084]
@@ -6388,3 +6414,10 @@ stream = ExtResource("7_d3yjk")
 
 [node name="LootSound" type="AudioStreamPlayer" parent="." unique_id=1913779741]
 stream = ExtResource("8_ooq44")
+
+[node name="HealSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_heal")
+bus = &"SFX"
+
+[node name="HealCooldown" type="Timer" parent="."]
+one_shot = true
