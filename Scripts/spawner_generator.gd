@@ -92,7 +92,7 @@ func generate_spawners(multiplier: float):
 		)
 
 		generated_spawner_attempts = maxi(generated_spawner_attempts, target_count)
-		if true: #enemy_difficulty > 2 and rng.randi_range(0, 9) < enemy_difficulty:
+		if enemy_difficulty > 2 and rng.randi_range(0, 9) < enemy_difficulty:
 			spawner.add_variant(variants[rng.randi_range(0, variants.size() - 1)])
 	
 func random_position_in_circle() -> Vector2:
