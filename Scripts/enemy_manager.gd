@@ -36,5 +36,5 @@ func kill() -> void:
 				push_error("Could not save high score: %s" % error_string(error))
 	score_changed.emit(kills)
 	if kills % 5 == 0:
-		difficulty += 10
+		difficulty += 1
 		difficulty_increased.emit(difficulty)

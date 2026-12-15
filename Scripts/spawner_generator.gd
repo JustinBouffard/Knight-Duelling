@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var spawner_scene = preload("res://Scenes/enemy_spawner.tscn")
 var area_radius: float = 15000
-var spawner_count: int = 75
+var spawner_count: int = 100
 const custom_seed = 76543125572
 # The walls are at +/-100; leave room for the enemy collision shape.
 const SPAWN_LIMIT := 98.0

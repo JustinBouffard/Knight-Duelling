@@ -1,0 +1,11 @@
+Model Information:
+* title:	Stylized Ancient Archway
+* source:	https://sketchfab.com/3d-models/stylized-ancient-archway-c0ce836f20054484850866c7385b750c
+* author:	Vladyslav Yakovenko (https://sketchfab.com/vld.y)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Stylized Ancient Archway" (https://sketchfab.com/3d-models/stylized-ancient-archway-c0ce836f20054484850866c7385b750c) by Vladyslav Yakovenko (https://sketchfab.com/vld.y) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
