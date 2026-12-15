@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cnn1rbbmmu2k3" path="res://Scenes/tree.tscn" id="5_mgc0q"]
 [ext_resource type="Script" uid="uid://cb5mkrihi7mwr" path="res://Scripts/spawner_generator.gd" id="8_6y7pd"]
 [ext_resource type="Script" uid="uid://ce7v4ei5ndpu1" path="res://Scripts/main_game.gd" id="9_game"]
+[ext_resource type="PackedScene" uid="uid://cwp25gyl1bpt" path="res://Scenes/ruin.tscn" id="9_tpqse"]
 [ext_resource type="PackedScene" uid="uid://y5cgnbtve8gm" path="res://Scenes/pause_menu.tscn" id="10_pause"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pu3va"]
@@ -75,12 +76,8 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 shape = SubResource("WorldBoundaryShape3D_l756w")
 debug_color = Color(0.9981553, 0, 0.13733846, 1)
 
-[node name="Knight" parent="." unique_id=1478070361 instance=ExtResource("1_l756w")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 37.90792, 1.0000268, 9.554017)
-SPEED = 2.0
-slash_cooldown = 0.2
-
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1353548173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01581955, 0.035203934, 0.018548965)
 navigation_mesh = ExtResource("2_bb2iq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=2098782471]
@@ -95,8 +92,25 @@ tree_count = 1000
 rock_count = 0
 tree_scale = 5.0
 
+[node name="Ruin" parent="NavigationRegion3D" unique_id=558692138 instance=ExtResource("9_tpqse")]
+transform = Transform3D(0.7687456, 0, 0.63955474, 0, 1, 0, -0.63955474, 0, 0.7687456, -60.789154, -0.7147021, -75.227234)
+
+[node name="Ruin2" parent="NavigationRegion3D" unique_id=704727786 instance=ExtResource("9_tpqse")]
+transform = Transform3D(0.6737431, 0, 0.73896563, 0, 1, 0, -0.73896563, 0, 0.6737431, 38.909645, -0.7147021, -17.144157)
+
+[node name="Ruin3" parent="NavigationRegion3D" unique_id=299307124 instance=ExtResource("9_tpqse")]
+transform = Transform3D(0.41927013, 0, 0.2724198, 0, 0.5, 0, -0.2724198, 0, 0.41927013, 52.05159, -0.7147021, 65.40299)
+
+[node name="Ruin4" parent="NavigationRegion3D" unique_id=234961263 instance=ExtResource("9_tpqse")]
+transform = Transform3D(-0.2164599, 0, -0.4507163, 0, 0.5, 0, 0.4507163, 0, -0.2164599, -82.99614, -0.7147021, 39.441574)
+
+[node name="Knight" parent="." unique_id=1478070361 instance=ExtResource("1_l756w")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 12.001244, 1.0000268, -3.1479645)
+SPEED = 2.0
+slash_cooldown = 0.2
+
 [node name="Squire" parent="." unique_id=596783684 node_paths=PackedStringArray("knight") instance=ExtResource("3_0e3vx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06801522, 2.6792775e-05, 2.9367557)
+transform = Transform3D(1.075, 0, 0, 0, 1.075, 0, 0, 0, 1.075, 13.502884, 0.3891821, -9.765224)
 knight = NodePath("../Knight")
 
 [node name="PauseMenu" parent="." unique_id=696682812 instance=ExtResource("10_pause")]
