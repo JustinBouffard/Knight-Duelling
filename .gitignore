@@ -6,3 +6,4 @@
 .vs/
 *.vsid
 *.slnx.sqlite
+/Builds
